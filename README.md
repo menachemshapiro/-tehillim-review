@@ -1,6 +1,6 @@
 # Tehillim: old print and new edition
 
-The home page (`index.html`) lists every difference between the old print and the new edition, with pictures (`img/`). It is built from the scan-and-replace repository (`scripts/differences_pages/public/build_public.py`).
+The home page (`index.html`) is the list of differences between the old print and the new edition, arranged in sections (the print-draft layout), with its pictures inside the page. It is built from the scan-and-replace repository (`scripts/build_print_layout.py`).
 
 ## Sign Review (`sign-review.html`)
 
