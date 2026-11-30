@@ -1,4 +1,8 @@
-# Tehillim Sign Review
+# Tehillim: old print and new edition
+
+The home page (`index.html`) lists every difference between the old print and the new edition, with pictures (`img/`). It is built from the scan-and-replace repository (`scripts/differences_pages/public/build_public.py`).
+
+## Sign Review (`sign-review.html`)
 
 This static reviewer includes 400 questions, their scan crops and Hebrew text.
 Answers save immediately in IndexedDB on the device. When the page reopens,
