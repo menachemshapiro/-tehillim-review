@@ -2,6 +2,12 @@
 
 Dates are in Israel local time. Commit links point to the corresponding GitHub changes.
 
+## December 8, 2026
+
+### 15 differences added to the list (484 → 499)
+
+- Found by comparing the digital text of the old print with the new edition over the whole book, and by the owner's answers: an extra yod in 73:5 אינימו; segol for chataf segol in 61:8, 68:36, 108:12; segol for tsere in 32:6; a meteg in the old print only in 108:12; merkha in the new edition only in 30:11, 143:3; dagesh in the new edition only in 31:8 (ד), 59:4 (ז); meteg in the new edition only in 16:6, 29:7, 40:16, 89:7, 96:1. Each in its section, with both pictures.
+
 ## November 19, 2026
 
 ### Continue after finishing an issue
