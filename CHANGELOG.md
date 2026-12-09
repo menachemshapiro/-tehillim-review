@@ -2,6 +2,13 @@
 
 Dates are in Israel local time. Commit links point to the corresponding GitHub changes.
 
+## December 9, 2026
+
+### 4 differences added to the list (502 → 506)
+
+- From the owner's answers on places he had settled on November 30 that were never put on the page: 20:6 נרננה, the dagesh in the first nun in the old print, in the middle nun in the new edition (the backwards mahapakh, old print only, was already listed); 139:21 משנאיך, sheva in the final kaf in the old print, kamatz in the new edition; 118:13 דחה and 69:30 אלהים, a revia in the old print only.
+- Not added: 1:6 דרך (the same in both), 127:3 נחלת (the mark inside the nun is being checked), 73:27 ממך (the copies of the old print differ from each other; kept in the project's own records, not on this list).
+
 ## December 8, 2026
 
 ### 15 differences added to the list (484 → 499)
