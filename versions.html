@@ -17,6 +17,13 @@ td.v{font-size:clamp(9px,1vw,13px)} td.d{font-size:clamp(8px,0.85vw,12px);color:
 td.prt{box-shadow:inset 3px 0 0 #333} .tw{color:#0a6b0a;font-weight:600} .aw{color:#a00;font-weight:600} .ps{background:#333;color:#fff;font-size:13px}
 @media (max-width:700px){.bar{position:static} th{top:0}}   /* a phone held upright: the buttons scroll away */
 #dbg{display:none;white-space:pre-wrap;font-size:11px;background:#f4f4f4;padding:6px}
+/* owner, Dec 10: tap a word to see its verse in our print and the new edition (pictures in verses/; the edition's encrypted) */
+td.w{cursor:pointer} #vp{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9}
+#vpb{position:absolute;inset:4px;background:#fff;border-radius:8px;overflow:auto;padding:6px}
+#vph{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:#fff;padding-bottom:4px}
+#vph button{min-width:44px;min-height:44px;font-size:16px;border:1px solid #999;border-radius:6px;background:#f6f6f6}
+#vpb h3{font-size:14px;margin:8px 0 2px} #vpb .sc{overflow:auto} #vpb img{width:100%;display:block;border:1px solid #ddd}
+#vpb img.big{width:250%;max-width:none} #vpb .msg{color:#a00;font-size:13px}
 </style></head><body>
 <h1>Tehillim: every version against our print</h1>
 <div class="note">One row for each word where the versions differ (5478 rows), from Psalm 1:1 to the end. <b>Our print</b> is the first
@@ -71,5 +78,29 @@ document.getElementById('dl').onclick=()=>{const H=['verse',"Our print","New edi
 // inside the Claude artifact viewer a file is saved through its downloads capability; elsewhere (GitHub) the plain link works
 let DL=null; if(window.claude&&window.claude.use) window.claude.use('downloads').then(d=>{DL=d;L('downloads: '+(d?'yes':'no'));},e=>L('downloads: '+e));
 const sb=()=>document.documentElement.style.setProperty('--bh',document.getElementById('bar').offsetHeight+'px');addEventListener('resize',sb);sb();
+// owner, Dec 10: tap a word cell: its verse in our print (Otzar scan) and the new edition, cut from the pages one verse a picture
+// (verses/p/PS-V.jpg; verses/n/PS-V.bin = AES-GCM, key from a password asked once a session). Tap a picture to enlarge it.
+const VP=document.createElement('div');VP.id='vp';VP.innerHTML='<div id="vpb"><div id="vph"><button id="vpx">&#10005;</button><button id="vpprev">&#9664;</button><button id="vpnext">&#9654;</button><b id="vpt"></b></div><div id="vpc"></div></div>';
+document.body.appendChild(VP);let VIX=null,VKEY=null,curV=null;
+const vclose=()=>{VP.style.display='none';};document.getElementById('vpx').onclick=vclose;VP.onclick=e=>{if(e.target===VP)vclose();};
+async function vindex(){if(!VIX){const r=await fetch('verses/index.json',{cache:'no-cache'});L('verses/index.json '+r.status);VIX=r.ok?await r.json():{p:[],n:[]};}return VIX;}
+async function vkey(){if(VKEY)return VKEY;let pw=sessionStorage.getItem('vpw');if(!pw){pw=prompt('Password for the new edition pictures (once a session):');if(!pw)return null;}
+ const salt=Uint8Array.from(atob(VIX.salt),c=>c.charCodeAt(0));const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ VKEY=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:VIX.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);VKEY.pw=pw;return VKEY;}
+function vimg(url){const i=new Image();i.src=url;i.onclick=()=>i.classList.toggle('big');const d=document.createElement('div');d.className='sc';d.appendChild(i);return d;}
+async function vshow(v){curV=v;VP.style.display='block';document.getElementById('vpt').textContent=v;const c=document.getElementById('vpc');c.innerHTML='';
+ const ix=await vindex(),fn=v.replace(':','-'),t0=Date.now();
+ const h1=document.createElement('h3');h1.textContent='Our print (Otzar scan)';c.appendChild(h1);
+ if(ix.p.includes(v))c.appendChild(vimg('verses/p/'+fn+'.jpg'));else c.insertAdjacentHTML('beforeend','<div class=msg>No picture of this verse yet.</div>');
+ const h2=document.createElement('h3');h2.textContent='New edition';c.appendChild(h2);
+ if(!ix.n.includes(v)){c.insertAdjacentHTML('beforeend','<div class=msg>No picture of this verse yet.</div>');return;}
+ try{const k=await vkey();if(!k){c.insertAdjacentHTML('beforeend','<div class=msg>No password given.</div>');return;}
+  const r=await fetch('verses/n/'+fn+'.bin');const b=new Uint8Array(await r.arrayBuffer());L('verses/n/'+fn+'.bin '+r.status+' '+b.length+' B '+(Date.now()-t0)+' ms');
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));sessionStorage.setItem('vpw',k.pw);
+  c.appendChild(vimg(URL.createObjectURL(new Blob([plain],{type:'image/jpeg'}))));}
+ catch(e){VKEY=null;sessionStorage.removeItem('vpw');L('edition picture: '+e);c.insertAdjacentHTML('beforeend','<div class=msg>Could not open it (wrong password?). Tap the word again to retry.</div>');}}
+function vstep(d){const vs=[...new Set(shown.map(r=>r.v))];const i=vs.indexOf(curV);if(i>=0&&vs[i+d])vshow(vs[i+d]);}
+document.getElementById('vpprev').onclick=()=>vstep(-1);document.getElementById('vpnext').onclick=()=>vstep(1);
+document.getElementById('tb').addEventListener('click',e=>{const td=e.target.closest('td.w');if(!td)return;const v=td.parentElement.firstChild.textContent;L('verse '+v);vshow(v);});
 go();
 </script></body></html>
