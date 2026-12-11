@@ -25,6 +25,8 @@ figure img{width:100%;height:auto;max-height:24vh;object-fit:contain;display:blo
 figcaption{font-size:12px;color:#555}
 #zoom{display:none;position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;padding:8px}
 #zoom.show{display:block}#zoom img{width:100%;height:auto}#zoom button{position:sticky;top:0}
+#fb{display:none;position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:max(6px,env(safe-area-inset-left));z-index:6;min-height:44px;font-size:13px;opacity:.75;background:#fff;color:#111;border:1px solid #999;border-radius:22px;padding:4px 10px}
+body.full .bar,body.full #menu,body.full h1{display:none}body.full #fb{display:block}body.full #card{padding-top:4px}
 #log{white-space:pre-wrap;font-size:12px;background:#fff;border:1px solid #ccc;padding:6px;max-height:50vh;overflow:auto}
 @media (orientation:landscape){
  body{font-size:14px}.read span{font-size:22px}.v{font-size:16px}button{font-size:14px;padding:4px 8px}.bar{padding:3px 0}
@@ -34,7 +36,8 @@ figcaption{font-size:12px;color:#555}
 }
 </style></head><body>
 <div class="bar"><button class="big" onclick="go(-1)" aria-label="previous">&#9664;</button><span class="pos" id="pos"></span>
-<button class="big" onclick="go(1)" aria-label="next">&#9654;</button><button onclick="menu()" aria-label="menu">&#9776;</button></div>
+<button class="big" onclick="go(1)" aria-label="next">&#9654;</button><button onclick="menu()" aria-label="menu">&#9776;</button><button onclick="full(1)" aria-label="hide the bar" title="Hide the bar (full screen)">&#10530;</button></div>
+<button id="fb" onclick="full(0)" aria-label="show the bar"></button>
 <div id="menu">
 <label>Show <select id="fs" onchange="filt()"><option value="open">Unanswered</option><option value="all">All</option></select></label>
 <button onclick="copyA()">Copy my answers</button><button onclick="dbg()">Debug</button>
@@ -59,10 +62,10 @@ function filt(){const o=document.getElementById('fs').value==='open';F=C.filter(
 function imgok(el,t0){log('img ok '+el.dataset.f+' '+(Date.now()-t0)+'ms');}
 function imgbad(el,t0){log('img FAIL '+el.dataset.f+' '+(Date.now()-t0)+'ms');if(!el.dataset.r){el.dataset.r=1;el.src='night2/'+el.dataset.f;}}
 function show(){const na=C.filter(c=>A[c.n]&&A[c.n].c).length;
- if(!F.length){document.getElementById('pos').textContent=na+' of '+C.length+' answered';
+ if(!F.length){document.getElementById('pos').textContent=na+' of '+C.length+' answered';document.getElementById('fb').textContent='\u2630';
   document.getElementById('card').innerHTML='<p>Nothing left here. Open the menu (&#9776;) and tap <b>Copy my answers</b>, then paste them in the chat.</p>';return;}
  const c=C.find(x=>x.n===F[j]),a=A[c.n]||{},t0=Date.now();
- document.getElementById('pos').textContent=(j+1)+' / '+F.length+' · card '+c.n+' · '+na+'/'+C.length+' done';
+ document.getElementById('pos').textContent=(j+1)+' / '+F.length+' · card '+c.n+' · '+na+'/'+C.length+' done';document.getElementById('fb').textContent=(j+1)+'/'+F.length+' \u2630';
  const P=c.pics.filter(p=>p[1]);const cols=c.read?Math.min(3,P.length):2;
  let pics='<div class="pics" style="grid-template-columns:repeat('+cols+',1fr)">';
  for(const [k,f,cap] of P) pics+='<figure><img data-f="'+f+'" src="night2/'+f+Q+'" alt="" onload="imgok(this,'+t0+')" onerror="imgbad(this,'+t0+')" onclick="zoom(this)"><figcaption>'+esc(cap||LAB[k])+'</figcaption></figure>';
@@ -78,7 +81,7 @@ function show(){const na=C.filter(c=>A[c.n]&&A[c.n].c).length;
  h+='</div><textarea rows="2" placeholder="note (optional)" onchange="note('+c.n+',this.value)">'+esc(a.note||'')+'</textarea>';
  document.getElementById('card').innerHTML='<div class="card"><div>'+pics+'</div><div>'+h+'</div></div>';scrollTo(0,0);fit();}
 function fit(){const im=[...document.querySelectorAll('.pics img')];if(!im.length)return;const cols=getComputedStyle(document.querySelector('.pics')).gridTemplateColumns.split(' ').length;
- const rows=Math.ceil(im.length/cols),land=innerWidth>innerHeight,avail=land?innerHeight-64:innerHeight*0.48;
+ const rows=Math.ceil(im.length/cols),land=innerWidth>innerHeight,avail=land?innerHeight-(document.body.classList.contains('full')?14:64):innerHeight*0.48;
  im.forEach(x=>x.style.maxHeight=Math.max(50,avail/rows-24)+'px');}
 addEventListener('resize',()=>setTimeout(fit,100));
 function zoom(el){document.getElementById('zi').innerHTML='<img src="'+el.src+'" alt="">';document.getElementById('zoom').className='show';}
@@ -98,5 +101,7 @@ function out(t,label){(navigator.clipboard&&navigator.clipboard.writeText?naviga
  document.getElementById('menu').classList.remove('show');}
 function copyA(){log('copy answers');const t=K+' answers\n'+C.filter(c=>A[c.n]).map(c=>[c.n,c.v,c.word,A[c.n].c?c.opts[+A[c.n].c-1]:'',(A[c.n].note||'').replace(/\s+/g,' ')].join('\t')).join('\n');out(t,'Answers');}
 function dbg(){const t=K+' debug\n'+L.join('\n');document.getElementById('msg').innerHTML='<button onclick="out(document.getElementById(\'log\').textContent,\'Debug log\')">Copy debug log</button><div id="log">'+esc(t)+'</div>';document.getElementById('menu').classList.remove('show');}
+function full(on){document.body.classList.toggle('full',!!on);try{localStorage.setItem(K+'_full',on?'1':'');}catch(e){}log('bar '+(on?'hidden':'shown'));fit();}
+try{if(localStorage.getItem(K+'_full'))document.body.classList.add('full');}catch(e){}
 filt();
 </script></body></html>
