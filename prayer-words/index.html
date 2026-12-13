@@ -19,6 +19,8 @@ main{padding:0 8px 8px}
 .lab{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
 .w{position:absolute;top:0;bottom:0;border:0;background:transparent;padding:0;min-height:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(11,79,138,.35)}
 .w.ok{background:rgba(31,138,76,.18);box-shadow:inset 0 -6px 0 var(--ok)}
+.w.focus{box-shadow:inset 0 0 0 3px #e08a00}
+.why{background:#fff3d6;color:#5a3d00;border-radius:8px;padding:6px 10px;font-size:15px;margin:4px 0}
 .w.fix{background:rgba(198,40,40,.20);box-shadow:inset 0 0 0 3px var(--fix)}
 .w.fix::after{content:"✗";position:absolute;top:2px;left:4px;color:var(--fix);font-weight:700;font-size:18px}
 .w.ok::after{content:"✓";position:absolute;top:2px;left:4px;color:var(--ok);font-weight:700;font-size:18px}
@@ -74,9 +76,9 @@ function counts(){let tot=0,done=0,fix=0;for(const c of cards)for(const w of c.w
 function info(){const k=counts();$('info').textContent='Card '+(ci+1)+'/'+cards.length+' · '+k.done+'/'+k.tot+' words marked · '+k.fix+' ✗'}
 function render(){
   const c=cards[ci];if(!c){$('card').textContent='No cards.';return}
-  $('card').innerHTML='<div class="lab"><span>Print ('+esc(c.src)+')</span><span>page '+c.page+', line '+c.line+(c.halves>1?' ('+(c.half===1?'right':'left')+' half)':'')+'</span></div>'+
+  $('card').innerHTML=(c.why?'<div class="why">Fixed: '+esc(c.why)+'</div>':'')+'<div class="lab"><span>Print ('+esc(c.src)+')</span><span>page '+c.page+', line '+c.line+(c.halves>1?' ('+(c.half===1?'right':'left')+' half)':'')+'</span></div>'+
    '<div class="strip"><img alt="print" src="'+c.print+'"></div><div class="lab"><span>New: tap each word</span></div>'+
-   '<div class="strip" id="nw"><img alt="new" src="'+c.new+'">'+c.words.map((w,i)=>'<button class="w '+(A[w.id]?A[w.id].m:'')+'" data-i="'+i+'" aria-label="'+esc(w.t)+'" style="left:'+(w.x*100)+'%;width:'+(w.w*100)+'%"></button>').join('')+'</div>';
+   '<div class="strip" id="nw"><img alt="new" src="'+c.new+'">'+c.words.map((w,i)=>'<button class="w '+(A[w.id]?A[w.id].m:(w.focus?'focus':''))+'" data-i="'+i+'" aria-label="'+esc(w.t)+'" style="left:'+(w.x*100)+'%;width:'+(w.w*100)+'%"></button>').join('')+'</div>';
   ls('pw-pos-'+PAGE,String(ci));info();
   if(document.activeElement!==$('note')){$('note').value=(N[c.id]&&N[c.id].n)||'';$('nstate').textContent=N[c.id]?'saved':''}
 }
@@ -85,7 +87,7 @@ function saveNote(){const c=cards[ci];if(!c)return;const v=$('note').value;
   if(db){const d=db.collection('notes').doc(c.id);(v.trim()?d.set({note:v,page:c.page,line:c.line,half:c.half,words:c.words.map(w=>w.t).join(' '),at:now()}):d.delete()).catch(e=>log('note save error '+e.message))}}
 $('note').addEventListener('input',()=>{$('nstate').textContent='…';clearTimeout(ntimer);ntimer=setTimeout(saveNote,600)});
 $('note').addEventListener('blur',()=>{clearTimeout(ntimer);saveNote()});
-$('card').addEventListener('click',e=>{const b=e.target.closest('.w');if(!b)return;const c=cards[ci],w=c.words[+b.dataset.i];const m=A[w.id]?.m;const nm=!m?'ok':m==='ok'?'fix':null;put(w,c,nm);b.className='w '+(nm||'');info()});
+$('card').addEventListener('click',e=>{const b=e.target.closest('.w');if(!b)return;const c=cards[ci],w=c.words[+b.dataset.i];const m=A[w.id]?.m;const nm=!m?'ok':m==='ok'?'fix':null;put(w,c,nm);b.className='w '+(nm||(w.focus?'focus':''));info()});
 function go(d){if(document.activeElement===$('note')){clearTimeout(ntimer);saveNote();$('note').blur()}ci=Math.max(0,Math.min(cards.length-1,ci+d));render();scrollTo(0,0)}
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('rest').onclick=()=>{const c=cards[ci];for(const w of c.words)if(!A[w.id])put(w,c,'ok');if(ci<cards.length-1)go(1);else{render();nextPage()}};
@@ -109,7 +111,7 @@ let tx=null;$('card').addEventListener('touchstart',e=>{tx=e.touches[0].clientX}
 $('card').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)go(dx>0?1:-1)},{passive:true});
 (async()=>{
   try{INDEX=await getJSON('data/index.json')}catch(e){$('card').textContent='Could not load the list: '+e.message+' (tap Debug)';return}
-  $('pg').innerHTML=INDEX.map(p=>'<option value="'+p.page+'">Page '+p.page+' ('+p.words+' words)</option>').join('');
+  $('pg').innerHTML=INDEX.map(p=>'<option value="'+p.page+'">'+(p.title?esc(p.title)+' ('+p.cards+' cards)':'Page '+p.page+' ('+p.words+' words)')+'</option>').join('');
   const want=+(ls('pw-page')||INDEX[0].page);const first=INDEX.some(p=>p.page===want)?want:INDEX[0].page;$('pg').value=first;loadPage(first);
 })();
 const use=window.claude?.use;
