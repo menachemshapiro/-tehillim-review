@@ -76,7 +76,7 @@ function counts(){let tot=0,done=0,fix=0;for(const c of cards)for(const w of c.w
 function info(){const k=counts();$('info').textContent='Card '+(ci+1)+'/'+cards.length+' · '+k.done+'/'+k.tot+' words marked · '+k.fix+' ✗'}
 function render(){
   const c=cards[ci];if(!c){$('card').textContent='No cards.';return}
-  $('card').innerHTML=(c.why?'<div class="why">Fixed: '+esc(c.why)+'</div>':'')+'<div class="lab"><span>Print ('+esc(c.src)+')</span><span>page '+c.page+', line '+c.line+(c.halves>1?' ('+(c.half===1?'right':'left')+' half)':'')+'</span></div>'+
+  $('card').innerHTML=(c.why?'<div class="why">Fixed: '+esc(c.why)+'</div>':'')+'<div class="lab"><span>Print ('+esc(c.src)+')</span><span>page '+c.page+', '+(typeof c.line==='string'?esc(c.line):c.line>=5000?'short line':'line '+c.line)+(c.halves>1?' ('+(c.half===1?'right':'left')+' half)':'')+'</span></div>'+
    '<div class="strip"><img alt="print" src="'+c.print+'"></div><div class="lab"><span>New: tap each word</span></div>'+
    '<div class="strip" id="nw"><img alt="new" src="'+c.new+'">'+c.words.map((w,i)=>'<button class="w '+(A[w.id]?A[w.id].m:(w.focus?'focus':''))+'" data-i="'+i+'" aria-label="'+esc(w.t)+'" style="left:'+(w.x*100)+'%;width:'+(w.w*100)+'%"></button>').join('')+'</div>';
   ls('pw-pos-'+PAGE,String(ci));info();
