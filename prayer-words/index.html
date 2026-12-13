@@ -14,10 +14,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-o
 .grow{flex:1}
 #info{font-size:14px;color:var(--mut)}
 main{padding:0 8px 8px}
-.strip{background:#fff;border-radius:8px;overflow:hidden;position:relative;margin:4px 0}
-.strip img{display:block;width:100%;height:auto}
+.strip{background:#fff;border-radius:8px;overflow:hidden;position:relative;margin:4px auto;width:fit-content;max-width:100%}
+.strip img{display:block;max-width:100%;height:auto}
 .lab{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
-.w{position:absolute;top:0;bottom:0;border:0;background:transparent;padding:0;min-height:0;border-radius:6px}
+.w{position:absolute;top:0;bottom:0;border:0;background:transparent;padding:0;min-height:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(11,79,138,.35)}
 .w.ok{background:rgba(31,138,76,.18);box-shadow:inset 0 -6px 0 var(--ok)}
 .w.fix{background:rgba(198,40,40,.20);box-shadow:inset 0 0 0 3px var(--fix)}
 .w.fix::after{content:"✗";position:absolute;top:2px;left:4px;color:var(--fix);font-weight:700;font-size:18px}
@@ -28,7 +28,7 @@ nav button{flex:1 1 auto}
 .help{font-size:14px;color:var(--mut);margin:6px 0}
 #log,#copyBox{display:none;white-space:pre-wrap;font:12px/1.35 ui-monospace,monospace;background:var(--card);padding:8px;border-radius:8px;max-height:40vh;overflow:auto}
 textarea{width:100%;font:13px ui-monospace,monospace;min-height:30vh}
-@media (orientation:landscape) and (max-height:600px){header{position:static}.strip img{max-height:30vh;width:auto;max-width:100%;margin:0 auto}.help{display:none}}
+@media (orientation:landscape) and (max-height:600px){header{position:static}.strip img{max-height:30vh;width:auto}.help{display:none}}
 </style></head><body>
 <header>
 <select id="pg" aria-label="Page"></select>
