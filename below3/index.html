@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accents below: the 5 unclear</title>
+<meta name="claude:search" content="A quick yes/no review page: for each word, pictures of an accent below the letters in two printings side by side, with Same and Different buttons. Two sections of boxes, answers saved and copyable.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mut:light-dark(#666,#aaa);--line:light-dark(#ddd,#333);--card:light-dark(#fafafa,#1a1a1a);--same:#1f7a3d;--diff:#b3261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:18px;margin:0;flex:1 1 200px}
+#cnt{color:var(--mut);font-size:14px}
+button{font:inherit;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+main{max-width:1240px;margin:0 auto;padding:12px}
+h2{font-size:20px;margin:22px 0 4px}
+.note{color:var(--mut);font-size:14px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+.c{border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
+.c.same{border-color:var(--same)}.c.diff{border-color:var(--diff)}
+.t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.t b{font-size:17px}.t .w{font-size:20px}.t small{color:var(--mut)}
+.tag{font-size:15px;color:var(--ink);margin:4px 0}
+.im{display:block;width:100%;height:auto;margin:6px 0;background:#fff;border-radius:4px;aspect-ratio:var(--ar)}
+.b{display:flex;gap:8px}.b button{flex:1;font-weight:600}
+.c.same .bs{background:var(--same);color:#fff;border-color:var(--same)}
+.c.diff .bd{background:var(--diff);color:#fff;border-color:var(--diff)}
+#dbg{display:none;white-space:pre-wrap;font:12px monospace;border:1px solid var(--line);padding:8px;margin:10px 0}
+#st{font-size:13px;color:var(--mut)}
+.nt{display:block;width:100%;min-height:64px;margin-top:8px;font:16px/1.4 system-ui,sans-serif;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.b .bn{flex:0 0 auto;font-weight:400}.c.hasn .bn{background:#2a5db0;color:#fff;border-color:#2a5db0}
+</style></head><body>
+<header><h1>Accents below: the 5 unclear</h1><span id="cnt"></span><button id="copy" type="button">Copy my answers</button><button id="dbb" type="button">Debug</button><span id="st">Connecting…</span></header>
+<main>
+<p class="note">Each box: our print (two scans: Otzar, HB) and the new edition (new ed.). Look at the sign under the letters: is it under the same letter in both, or a different one? Tap <b>Same</b> or <b>Different</b>; tap again to clear. <b>Note</b> opens a box to write anything else you see. Answers save as you go.</p>
+<pre id="dbg"></pre>
+<h2>The 5 you could not tell (shown again, larger)</h2><div class="grid" id="g1"></div>
+<div id="g2"></div>
+</main>
+<script id="data" type="application/json">[{"i": 48, "s": 1, "v": "34:9", "w": "וראו", "sign": "tipcha / dehi", "sh": -0.7, "img": "img/048.jpg", "pre": "", "tag": "Your note: \"Strange because positioned under reish in OP, but if it was under reish should be after the letter.\" My reading: in both prints the dehi stands just after (left of) the sheva under the ר."}, {"i": 76, "s": 1, "v": "107:21", "w": "יודו", "sign": "munach", "sh": 0.6, "img": "img/076.jpg", "pre": "", "tag": "Your note: \"Hard to tell. What do other versions have?\" All other versions (Tanach.us, Leningrad, Aleppo, Mechon Mamre) have the munach on the ד. My reading: under the ד in both prints."}, {"i": 78, "s": 1, "v": "119:174", "w": "יהוה", "sign": "etnahta", "sh": -0.6, "img": "img/078.jpg", "pre": "", "tag": "Your note: \"Hard to tell if the etnahta is connected to the kamatz in the old version or if the kamatz stands alone under the ה.\" My reading: etnahta and kamatz side by side under the last ה in both."}, {"i": 122, "s": 1, "v": "32:2", "w": "עון", "sign": "etnahta", "sh": 0.5, "img": "img/122.jpg", "pre": "", "tag": "Your note: \"Looks like they are the same with the vowels shifted in the OP.\" Our print and the new edition both put the etnahta on the ע (the other versions on the ו). My reading: same place; only the kamatz sits differently."}, {"i": 123, "s": 1, "v": "35:10", "w": "ועני", "sign": "mercha", "sh": 0.5, "img": "img/123.jpg", "pre": "", "tag": "Your note: \"Tsinnorit above is questionable, but mercha is the same.\" Both prints have the tsinnorit over the ע; other versions do not have it at all. My reading: same place."}]</script>
+<script>
+{
+const $=id=>document.getElementById(id), T0=Date.now(), LOG=[];
+const log=t=>{LOG.push('+'+((Date.now()-T0)/1000).toFixed(1)+'s '+t);if($('dbg').style.display==='block')$('dbg').textContent=LOG.join('\n')};
+log('page '+navigator.userAgent+' · screen '+screen.width+'x'+screen.height+' · window '+innerWidth+'x'+innerHeight);
+const I=JSON.parse($('data').textContent), A={}, N={}, esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=x=>'b'+x.v.replace(':','-')+'-'+x.w+'-'+x.sign.replace(/\W+/g,'');
+let db=null;
+try{const s=JSON.parse(localStorage.getItem('b3-ans')||'{}');Object.assign(A,s);Object.assign(N,JSON.parse(localStorage.getItem('b3-notes')||'{}'))}catch(e){}
+for(const x of I) if(x.pre&&!(key(x) in A)) A[key(x)]=x.pre;
+const card=x=>'<div class="c '+(A[key(x)]||'')+'" data-k="'+esc(key(x))+'"><div class="t"><b>'+esc(x.v)+'</b><span class="w" dir="rtl">'+esc(x.w)+'</span><small>'+esc(x.sign)+' · '+x.sh+' letter</small></div>'+
+ (x.tag?'<div class="tag">'+esc(x.tag)+'</div>':'')+'<img class="im" loading="lazy" alt="'+esc(x.v)+'" data-f="'+esc(x.img)+'" src="'+esc(x.img+(location.search||''))+'">'+
+ '<div class="b"><button type="button" class="bs" data-a="same">Same</button><button type="button" class="bd" data-a="diff">Different</button><button type="button" class="bn">Note</button></div>'+(N[key(x)]?'<textarea class="nt" placeholder="Note">'+esc(N[key(x)])+'</textarea>':'')+'</div>';
+$('g1').innerHTML=I.filter(x=>x.s===1).map(card).join('');$('g2').innerHTML=I.filter(x=>x.s===2).map(card).join('');
+const byK={};for(const x of I)byK[key(x)]=x;
+document.querySelectorAll('img.im').forEach(im=>{let n=0;im.addEventListener('error',()=>{n++;log('img '+im.dataset.f+' failed (try '+n+')');if(n<4)setTimeout(()=>{im.src=im.dataset.f+(n%2===0&&location.search?location.search:'')+(n>1?(location.search&&n%2===0?'&':'?')+'r='+n:'')},600*n)});im.addEventListener('load',()=>{if(n)log('img '+im.dataset.f+' ok after '+n)},{once:true})});
+const count=()=>{let s=0,d=0;for(const k in byK){if(A[k]==='same')s++;else if(A[k]==='diff')d++}$('cnt').textContent=(s+d)+' of '+I.length+' answered · '+d+' different · '+s+' same'};
+const keepLocal=()=>{try{localStorage.setItem('b3-ans',JSON.stringify(A));localStorage.setItem('b3-notes',JSON.stringify(N))}catch(e){}};
+const paint=k=>{const c=document.querySelector('.c[data-k="'+CSS.escape(k)+'"]');if(c){c.classList.remove('same','diff');if(A[k])c.classList.add(A[k])}};
+async function save(k){const x=byK[k];keepLocal();if(!db){$('st').textContent='Saved in this browser: when done tap Copy my answers and paste them in the chat';return}
+ try{$('st').textContent='Saving…';await db.collection('answers').doc(k).set({v:x.v,w:x.w,sign:x.sign,section:x.s,answer:A[k]||'',note:N[k]||'',at:new Date().toISOString()});$('st').textContent='Saved · Claude can read it'}
+ catch(e){log('save '+k+' failed: '+(e&&e.message));$('st').textContent='Not saved: '+(e&&e.message||'error')}}
+document.querySelectorAll('.c').forEach(c=>{if(N[c.dataset.k])c.classList.add('hasn')});
+let nt={};document.querySelector('main').addEventListener('input',e=>{if(!e.target.matches('.nt'))return;const c=e.target.closest('.c'),k=c.dataset.k;N[k]=e.target.value;c.classList.toggle('hasn',!!N[k].trim());keepLocal();clearTimeout(nt[k]);nt[k]=setTimeout(()=>save(k),1200)});
+document.querySelector('main').addEventListener('click',e=>{const n=e.target.closest('.bn');if(n){const c=n.closest('.c');let t=c.querySelector('.nt');if(!t){t=document.createElement('textarea');t.className='nt';t.placeholder='Note';c.appendChild(t)}t.focus();return}
+const b=e.target.closest('button[data-a]');if(!b)return;const k=b.closest('.c').dataset.k;A[k]=A[k]===b.dataset.a?'':b.dataset.a;paint(k);count();save(k)});
+$('copy').addEventListener('click',async()=>{const t='b3 answers\n'+I.map(x=>x.v+'\t'+x.w+'\t'+x.sign+'\t'+({same:'same',diff:'different'}[A[key(x)]]||'')+'\t'+(N[key(x)]||'').replace(/\s+/g,' ')).join('\n');
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('dbg').style.display='block';$('dbg').textContent=t;$('copy').textContent='Shown below: select and copy'}});
+$('dbb').addEventListener('click',()=>{const d=$('dbg');d.style.display=d.style.display==='block'?'none':'block';d.textContent=LOG.join('\n')});
+count();
+const use=window.claude&&window.claude.use;
+if(use){const tm=setTimeout(()=>{if(!db)$('st').textContent='Saved in this browser: when done tap Copy my answers and paste them in the chat'},10000);
+ Promise.resolve(use('db')).then(x=>{if(!x){clearTimeout(tm);$('st').textContent='Saved in this browser: when done tap Copy my answers and paste them in the chat (sign in on claude.ai to save)';log('db null');return}
+  db=x;log('db ok');
+  db.collection('answers').onSnapshot(snap=>{clearTimeout(tm);if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;let n=0;
+   for(const d of snap.docs){const v=d.data();if(v&&byK[d.id]&&A[d.id]!==v.answer){A[d.id]=v.answer;paint(d.id);n++}if(v&&byK[d.id]&&v.note&&!N[d.id])N[d.id]=v.note;}
+   keepLocal();count();$('st').textContent='Saved · Claude can read it';log('answers from db: '+snap.docs.length+' (changed '+n+')')},e=>{log('db read failed '+(e&&e.code));$('st').textContent='Could not read saved answers'});
+  setTimeout(()=>db.collection('debug').doc('load_'+T0).set({at:new Date().toISOString(),log:LOG.slice(0,300).join('\n')}).catch(()=>{}),8000);
+ }).catch(e=>{log('db error '+e);$('st').textContent='Saved in this browser: when done tap Copy my answers and paste them in the chat'})}
+else{$('st').textContent='Saved in this browser: when done tap Copy my answers and paste them in the chat';log('no window.claude')}
+}
+</script></body></html>
