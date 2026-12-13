@@ -19,5 +19,5 @@ document.getElementById('facts').textContent=d.facts;document.getElementById('b0
 document.getElementById('g').textContent='Guide lines: '+(guides?'on':'off');
 const n=D[(i+1)%D.length];(new Image()).src='img/p'+String(n.p).padStart(3,'0')+'_after_guides.jpg'+location.search;}
 pg.onchange=()=>{i=+pg.value;show()};document.getElementById('b0').onclick=()=>{after=false;show()};document.getElementById('b1').onclick=()=>{after=true;show()};
-document.getElementById('g').onclick=()=>{guides=!guides;show()};document.getElementById('im').onclick=()=>{after=!after;show()};show();
+document.getElementById('g').onclick=()=>{guides=!guides;show()};const IM=document.getElementById('im');IM.onerror=()=>{if(IM.src.includes('?')){IM.src=IM.src.split('?')[0]}};document.getElementById('im').onclick=()=>{after=!after;show()};show();
 </script></body></html>
