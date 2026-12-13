@@ -28,6 +28,8 @@ nav button{flex:1 1 auto}
 .help{font-size:14px;color:var(--mut);margin:6px 0}
 #log,#copyBox{display:none;white-space:pre-wrap;font:12px/1.35 ui-monospace,monospace;background:var(--card);padding:8px;border-radius:8px;max-height:40vh;overflow:auto}
 textarea{width:100%;font:13px ui-monospace,monospace;min-height:30vh}
+#note{min-height:64px;font:16px/1.4 system-ui,sans-serif;padding:8px;border-radius:10px;border:1px solid light-dark(#c9c4b8,#3a3d44);background:var(--card);color:var(--ink);margin-top:6px}
+.nlab{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;margin-top:6px}
 @media (orientation:landscape) and (max-height:600px){header{position:static}.strip img{max-height:30vh;width:auto}.help{display:none}}
 </style></head><body>
 <header>
@@ -39,6 +41,8 @@ textarea{width:100%;font:13px ui-monospace,monospace;min-height:30vh}
 <main>
 <p class="help">Tap a word in the lower (new) line: once ✓ correct, twice ✗ needs fixing, a third time clears it. “Rest ✓ · Next” marks the words you left as correct and goes on.</p>
 <div id="card"></div>
+<div class="nlab"><label for="note">Note for this half line</label><span id="nstate"></span></div>
+<textarea id="note" dir="auto" placeholder="Write a note (optional)"></textarea>
 <nav><button id="prev">◀ Back</button><button id="rest">Rest ✓ · Next</button><button id="next">Next ▶</button><button id="skip">First unmarked</button></nav>
 <div id="copyBox"><textarea id="copyText" readonly></textarea><button id="copyNow">Copy</button></div>
 <div id="log"></div>
@@ -58,7 +62,8 @@ async function getJSON(p,tries=0){const u=urlFor(p,tries);const t=Date.now();
   try{const r=await fetch(u);const txt=await r.text();log('fetch '+p+(u.includes('?')?'?…':'')+' '+r.status+' '+(txt.length/1e6).toFixed(2)+'MB '+(Date.now()-t)+'ms');if(!r.ok)throw Error(p+' '+r.status);return JSON.parse(txt)}
   catch(e){log('error '+e.message);if(tries<3){await new Promise(r=>setTimeout(r,700*(tries+1)));return getJSON(p,tries+1)}throw e}}
 let A={};try{A=JSON.parse(ls('pw-ans')||'{}')}catch(e){A={}}
-let INDEX=[],PAGE=null,cards=[],ci=0;const cache={};
+let N={};try{N=JSON.parse(ls('pw-notes')||'{}')}catch(e){N={}}
+let INDEX=[],PAGE=null,cards=[],ci=0;const cache={};let ntimer=null;
 function saveLocal(){ls('pw-ans',JSON.stringify(A))}
 function put(w,card,mark){
   if(mark)A[w.id]={m:mark,t:w.t,at:now()};else delete A[w.id];saveLocal();
@@ -73,9 +78,15 @@ function render(){
    '<div class="strip"><img alt="print" src="'+c.print+'"></div><div class="lab"><span>New: tap each word</span></div>'+
    '<div class="strip" id="nw"><img alt="new" src="'+c.new+'">'+c.words.map((w,i)=>'<button class="w '+(A[w.id]?A[w.id].m:'')+'" data-i="'+i+'" aria-label="'+esc(w.t)+'" style="left:'+(w.x*100)+'%;width:'+(w.w*100)+'%"></button>').join('')+'</div>';
   ls('pw-pos-'+PAGE,String(ci));info();
+  if(document.activeElement!==$('note')){$('note').value=(N[c.id]&&N[c.id].n)||'';$('nstate').textContent=N[c.id]?'saved':''}
 }
+function saveNote(){const c=cards[ci];if(!c)return;const v=$('note').value;
+  if(v.trim())N[c.id]={n:v,at:now()};else delete N[c.id];ls('pw-notes',JSON.stringify(N));$('nstate').textContent=v.trim()?'saved':'';
+  if(db){const d=db.collection('notes').doc(c.id);(v.trim()?d.set({note:v,page:c.page,line:c.line,half:c.half,words:c.words.map(w=>w.t).join(' '),at:now()}):d.delete()).catch(e=>log('note save error '+e.message))}}
+$('note').addEventListener('input',()=>{$('nstate').textContent='…';clearTimeout(ntimer);ntimer=setTimeout(saveNote,600)});
+$('note').addEventListener('blur',()=>{clearTimeout(ntimer);saveNote()});
 $('card').addEventListener('click',e=>{const b=e.target.closest('.w');if(!b)return;const c=cards[ci],w=c.words[+b.dataset.i];const m=A[w.id]?.m;const nm=!m?'ok':m==='ok'?'fix':null;put(w,c,nm);b.className='w '+(nm||'');info()});
-function go(d){ci=Math.max(0,Math.min(cards.length-1,ci+d));render();scrollTo(0,0)}
+function go(d){if(document.activeElement===$('note')){clearTimeout(ntimer);saveNote();$('note').blur()}ci=Math.max(0,Math.min(cards.length-1,ci+d));render();scrollTo(0,0)}
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('rest').onclick=()=>{const c=cards[ci];for(const w of c.words)if(!A[w.id])put(w,c,'ok');if(ci<cards.length-1)go(1);else{render();nextPage()}};
 $('skip').onclick=()=>{const i=cards.findIndex(c=>c.words.some(w=>!A[w.id]));if(i>=0){ci=i;render()}else nextPage()};
@@ -88,7 +99,8 @@ async function loadPage(p){
 }
 $('pg').onchange=e=>loadPage(e.target.value);
 function answersText(){const by={};for(const [id,v] of Object.entries(A)){const p=id.split('-')[0];(by[p]=by[p]||{ok:0,fix:[]});if(v.m==='ok')by[p].ok++;else by[p].fix.push(id+' '+v.t)}
-  return 'pw answers '+now().slice(0,16)+'\n'+Object.entries(by).map(([p,v])=>p+': '+v.ok+' ok, '+v.fix.length+' fix'+(v.fix.length?'\n  '+v.fix.join('\n  '):'')).join('\n')}
+  const notes=Object.entries(N).map(([id,v])=>'  '+id+'  '+String(v.n).replace(/\s+/g,' '));
+  return 'pw answers '+now().slice(0,16)+'\n'+Object.entries(by).map(([p,v])=>p+': '+v.ok+' ok, '+v.fix.length+' fix'+(v.fix.length?'\n  '+v.fix.join('\n  '):'')).join('\n')+(notes.length?'\nnotes:\n'+notes.join('\n'):'')}
 $('copy').onclick=()=>{const b=$('copyBox');b.style.display=b.style.display==='block'?'none':'block';$('copyText').value=answersText()};
 $('copyNow').onclick=async()=>{const t=$('copyText');try{await navigator.clipboard.writeText(t.value);$('copyNow').textContent='Copied'}catch(e){t.select();$('copyNow').textContent='Select all and copy'}};
 $('dbg').onclick=()=>{const l=$('log');l.style.display=l.style.display==='block'?'none':'block';l.textContent=LOG.join('\n');sendLog('debug'+Date.now())};
@@ -104,7 +116,9 @@ const use=window.claude?.use;
 if(use){Promise.resolve(use('db')).then(async x=>{if(!x){log('db: none (answers kept on this device; use Copy answers)');return}
   db=x;log('db connected');sendLog('db');
   try{const s=await db.collection('decisions').get();let n=0;for(const d of s.docs){const v=d.data();if(v&&v.mark){A[d.id]={m:v.mark,t:v.word,at:v.at};n++}}
-    log('db answers '+n+(s.metadata&&s.metadata.fromCache?' (cache)':''));saveLocal();if(cards.length)render()}catch(e){log('db read error '+e.message)}
+    log('db answers '+n+(s.metadata&&s.metadata.fromCache?' (cache)':''));saveLocal();
+    const sn=await db.collection('notes').get();for(const d of sn.docs){const v=d.data();if(v&&v.note&&!N[d.id])N[d.id]={n:v.note,at:v.at}}ls('pw-notes',JSON.stringify(N));log('db notes '+sn.docs.length);
+    if(cards.length)render()}catch(e){log('db read error '+e.message)}
 }).catch(e=>log('db error '+e.message))}else log('not in claude.ai: answers kept on this device; use Copy answers');
 }
 </script>
