@@ -76,8 +76,8 @@ function place(q){
  const k=Math.min(aw/Math.max(...PAGES.map(x=>x[key].w)),ah/Math.max(...PAGES.map(x=>x[key].hm)));
  const b=q[key],ml=q.p%2===1?m.outer:m.inner;
  const x=ml+(aw-b.w*k)/2,n=b.foot;
- // a footnote stays at its printed distance under its own page's text; it does not count in the size
- const foot=n&&{f:n.f,x:x+n.x*k,y:m.top+n.y*k,w:n.w*k,h:n.h*k};
+ // a footnote always starts below the bottom margin line (101, 104: the print holds it inside the page height; owner: underneath)
+ const foot=n&&{f:n.f,x:x+n.x*k,y:Math.max(m.top+n.y*k,m.top+ah+.04),w:n.w*k,h:n.h*k};
  return {W,H,f:b.f,x,y:m.top,w:b.w*k,h:b.h*k,foot};
 }
 function makePdf(jpgs,W,H){            // a small PDF: one full-page JPEG per page, the page at its true size in points
