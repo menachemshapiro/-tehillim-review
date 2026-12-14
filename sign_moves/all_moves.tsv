@@ -260,6 +260,8 @@ A	33	27:5	בְּסֻכֹּ֮ה	3	kaf	zinor	5 px up (0.10 mm in the book)	zinor r
 A	43	36:1	לְעֶֽבֶדיְהוָ֬ה	7	vav	iluy	4 px up (0.08 mm in the book)	iluy raised 4 px (now 8 px clear of the holam) (owner s4: good); in/sign_spacing.tsv
 A	90	74:11	יָ֭דְךָ	1	yod	dechi	4 px right (0.08 mm in the book)	dechi 4 px right (may leave its letter) (owner s4: good); in/sign_spacing.tsv
 A	169	140:2	יְ֭הוָה	1	yod	sheva	5 px left (0.10 mm in the book)	sheva 5 px left (may leave its letter) (owner s4: good); in/sign_spacing.tsv
+A	68	(maqafs)				maqaf	1 px right (0.02 mm in the book); drawn shorter, 93 px long	the two maqafs at 0.95 of their length, letter gaps a little more than the middle one (owner s5: "95 is good"); in/sign_spacing.tsv
+A	68	(maqafs)				maqaf	1 px left (0.02 mm in the book); drawn shorter, 94 px long	the two maqafs at 0.95 of their length, letter gaps a little more than the middle one (owner s5: "95 is good"); in/sign_spacing.tsv
 B	17	12:6	מאנקת	2	alef	segol	placed exactly where the owner asked (not fitted)	the print's segol under the alef; owner, strict page m61 (Nov 29-30), applied Dec 3: moved onto the print (2 px down); in/sign_positions.tsv
 B	96	78:38	ולא	1	vav	sheva	placed exactly where the owner asked (not fitted)	the sheva under the vav, both dots joined to the vav's foot; owner, strict page m61 (Nov 29-30), applied Dec 3: moved onto the print (4 px left); in/sign_positions.tsv
 B	85	71:13	נפשי	3	shin	merkha	placed exactly where the owner asked (not fitted)	the shin's merkha; owner, strict page m61 (Nov 29-30), applied Dec 3: moved onto the print (3 px right, 8 up); in/sign_positions.tsv
