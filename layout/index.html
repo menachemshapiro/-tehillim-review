@@ -57,8 +57,8 @@ small{opacity:.75}
    <button data-pre="book">Like the book</button><button data-pre="half">Half inch</button><button data-pre="dec13">Dec 13 plan</button></div>
   <small>Drag a dashed line or use the sliders. The page is only enlarged or shrunk as one picture; no line changes.
   Every page is first sized so its line spacing and line width match the others (one adjustment per whole page; nothing inside
-  a page moves). Then one size for all pages: the largest at which the widest and tallest of these 14 pages fit. Footnotes (pages 101, 104, 169)
-  hang in the bottom margin and do not count in the size. Print the PDF at 100% ("actual size"), not "fit to page".
+  a page moves). Then one size for all pages: the largest at which the widest and tallest of these 14 pages fit. The notes on 101 and 104 are part
+  of their page, as printed; the one on 169 runs below the page, in the bottom margin, and does not count in the size. Print the PDF at 100% ("actual size"), not "fit to page".
   Inches. Preview at low resolution.</small>
  </div>
 </div>
@@ -76,7 +76,7 @@ function place(q){
  const k=Math.min(aw/Math.max(...PAGES.map(x=>x[key].w)),ah/Math.max(...PAGES.map(x=>x[key].hm)));
  const b=q[key],ml=q.p%2===1?m.outer:m.inner;
  const x=ml+(aw-b.w*k)/2,n=b.foot;
- // a footnote always starts below the bottom margin line (101, 104: the print holds it inside the page height; owner: underneath)
+ // a note that runs below the page (169) starts below the bottom margin line; 101's and 104's are part of their page
  const foot=n&&{f:n.f,x:x+n.x*k,y:Math.max(m.top+n.y*k,m.top+ah+.04),w:n.w*k,h:n.h*k};
  return {W,H,f:b.f,x,y:m.top,w:b.w*k,h:b.h*k,foot};
 }
