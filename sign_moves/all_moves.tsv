@@ -248,6 +248,18 @@ A	175	145:21	כָּלבָּ֭שָׂר	3	bet	dechi	8 px right (0.16 mm in the boo
 A	176	147:6	עֲנָוִ֣ים	3	vav	hiriq	4 px right (0.08 mm in the book)	only ִ has room (tight in print too; owner s3: good); in/sign_spacing.tsv
 A	177	148:9	הֶהָרִ֥ים	3	resh	merkha	3 px left (0.06 mm in the book)	both free; ֥L goes toward its home; shared 2 px (tight in print too; owner s3: good); in/sign_spacing.tsv
 A	177	148:9	הֶהָרִ֥ים	3	resh	hiriq	2 px right (0.04 mm in the book)	both free; ֥L goes toward its home; shared 2 px (tight in print too; owner s3: good); in/sign_spacing.tsv
+A	76	65:1	לְדָוִ֥ד	3	vav	merkha	5 px left (0.10 mm in the book)	merkha 5 px left (the rules' move) (owner s4: good); in/sign_spacing.tsv
+A	13	(maqafs)				maqaf	kept in place (its partner moved)	2 maqafs: the 210 px between the letters split in 2, each maqaf centred in its part - NOTE: brings it close to a ר (owner s4: good); in/sign_spacing.tsv
+A	13	(maqafs)				maqaf	5 px right (0.10 mm in the book)	2 maqafs: the 210 px between the letters split in 2, each maqaf centred in its part - NOTE: brings it close to a ר (owner s4: good); in/sign_spacing.tsv
+A	126	103:22				maqaf	2 px left (0.04 mm in the book)	2 maqafs: the 208 px between the letters split in 2, each maqaf centred in its part - NOTE: brings it close to a ל (owner s4: good); in/sign_spacing.tsv
+A	126	103:22				maqaf	2 px right (0.04 mm in the book)	2 maqafs: the 208 px between the letters split in 2, each maqaf centred in its part - NOTE: brings it close to a ל (owner s4: good); in/sign_spacing.tsv
+A	16	11:5	יְהוָה֮	4	he	zinor	8 px up (0.16 mm in the book)	zinor raised 8 px (now 8 px clear of the holam) (owner s4: good); in/sign_spacing.tsv
+A	17	12:7	יְהוָה֮	4	he	zinor	4 px up (0.08 mm in the book)	zinor raised 4 px (now 8 px clear of the holam) (owner s4: good); in/sign_spacing.tsv
+A	23	18:21				zinor	4 px up (0.08 mm in the book)	zinor raised 4 px (now 8 px clear of the shin dot) (owner s4: good); in/sign_spacing.tsv
+A	33	27:5	בְּסֻכֹּ֮ה	3	kaf	zinor	5 px up (0.10 mm in the book)	zinor raised 5 px (now 8 px clear of the holam) (owner s4: good); in/sign_spacing.tsv
+A	43	36:1	לְעֶֽבֶדיְהוָ֬ה	7	vav	iluy	4 px up (0.08 mm in the book)	iluy raised 4 px (now 8 px clear of the holam) (owner s4: good); in/sign_spacing.tsv
+A	90	74:11	יָ֭דְךָ	1	yod	dechi	4 px right (0.08 mm in the book)	dechi 4 px right (may leave its letter) (owner s4: good); in/sign_spacing.tsv
+A	169	140:2	יְ֭הוָה	1	yod	sheva	5 px left (0.10 mm in the book)	sheva 5 px left (may leave its letter) (owner s4: good); in/sign_spacing.tsv
 B	17	12:6	מאנקת	2	alef	segol	placed exactly where the owner asked (not fitted)	the print's segol under the alef; owner, strict page m61 (Nov 29-30), applied Dec 3: moved onto the print (2 px down); in/sign_positions.tsv
 B	96	78:38	ולא	1	vav	sheva	placed exactly where the owner asked (not fitted)	the sheva under the vav, both dots joined to the vav's foot; owner, strict page m61 (Nov 29-30), applied Dec 3: moved onto the print (4 px left); in/sign_positions.tsv
 B	85	71:13	נפשי	3	shin	merkha	placed exactly where the owner asked (not fitted)	the shin's merkha; owner, strict page m61 (Nov 29-30), applied Dec 3: moved onto the print (3 px right, 8 up); in/sign_positions.tsv
