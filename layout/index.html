@@ -52,10 +52,12 @@ small{opacity:.75}
   <div id="info"></div>
   <div class="row"><select id="paperSel"></select><button id="lvl" class="on">Level margins</button><button id="lines" class="on">Guide lines</button></div>
   <div id="sliders"></div>
+  <div class="row">Print at true size: <button id="pdf1">PDF of this page</button><button id="pdfAll">PDF of all 14</button></div>
   <div class="row">Start from:
    <button data-pre="book">Like the book</button><button data-pre="half">Half inch</button><button data-pre="dec13">Dec 13 plan</button></div>
   <small>Drag a dashed line or use the sliders. The page is only enlarged or shrunk as one picture; no line changes.
-  One size for all pages: the largest at which the widest and tallest of these 14 pages fit. Pages 101, 104 and 169 have footnotes.
+  One size for all pages: the largest at which the widest and tallest of these 14 pages fit. Footnotes (pages 101, 104, 169)
+  hang in the bottom margin and do not count in the size. Print the PDF at 100% ("actual size"), not "fit to page".
   Inches. Preview at low resolution.</small>
  </div>
 </div>
@@ -67,11 +69,54 @@ let S={paper:'letter',m:{...PRE.half},page:169,level:true,lines:true},PAGES=[];
 try{const s=JSON.parse(localStorage.getItem('layout1'));if(s&&PAPERS[s.paper])S={...S,...s}}catch(e){}
 const $=id=>document.getElementById(id);
 function save(){try{localStorage.setItem('layout1',JSON.stringify(S))}catch(e){}}
+function place(q){
+ const [,W,H]=PAPERS[S.paper],m=S.m,key=S.level?'level':'raw';
+ const aw=Math.max(.5,W-m.inner-m.outer),ah=Math.max(.5,H-m.top-m.bottom);
+ const k=Math.min(aw/Math.max(...PAGES.map(x=>x[key].w)),ah/Math.max(...PAGES.map(x=>x[key].hm)));
+ const b=q[key],ml=q.p%2===1?m.outer:m.inner;
+ return {W,H,f:b.f,x:ml+(aw-b.w*k)/2,y:m.top,w:b.w*k,h:b.h*k};
+}
+function makePdf(jpgs,W,H){            // a small PDF: one full-page JPEG per page, the page at its true size in points
+ const enc=new TextEncoder(),parts=[],off=[];let len=0;
+ const put=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length};
+ const obj=(n,head,stream)=>{off[n]=len;put(`${n} 0 obj\n${head}\n`);if(stream){put('stream\n');put(stream);put('\nendstream\n')}put('endobj\n')};
+ const pw=(W*72).toFixed(2),ph=(H*72).toFixed(2),N=jpgs.length;
+ put('%PDF-1.4\n');
+ obj(1,'<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>');
+ obj(2,`<</Type/Pages/Count ${N}/Kids[${jpgs.map((_,i)=>(3+i*3)+' 0 R').join(' ')}]>>`);
+ jpgs.forEach((j,i)=>{const n=3+i*3,c=`q ${pw} 0 0 ${ph} 0 0 cm /I Do Q`;
+  obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);
+  obj(n+1,`<</Length ${c.length}>>`,c);
+  obj(n+2,`<</Type/XObject/Subtype/Image/Width ${j.w}/Height ${j.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.data.length}>>`,j.data)});
+ const x=len,count=3+N*3;
+ put(`xref\n0 ${count}\n0000000000 65535 f \n`);for(let n=1;n<count;n++)put(String(off[n]).padStart(10,'0')+' 00000 n \n');
+ put(`trailer\n<</Size ${count}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF\n`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+async function savePdf(list,btn){
+ const label=btn.textContent;btn.disabled=true;
+ try{
+  const jpgs=[],c=document.createElement('canvas'),D=200;
+  for(const q of list){
+   btn.textContent='Making page '+q.p+'…';
+   const l=place(q),im=new Image();im.src=l.f;await im.decode();
+   c.width=Math.round(l.W*D);c.height=Math.round(l.H*D);const g=c.getContext('2d');
+   g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(im,l.x*D,l.y*D,l.w*D,l.h*D);
+   const bin=atob(c.toDataURL('image/jpeg',.9).split(',')[1]),data=new Uint8Array(bin.length);
+   for(let i=0;i<bin.length;i++)data[i]=bin.charCodeAt(i);
+   jpgs.push({data,w:c.width,h:c.height});
+  }
+  const [,W,H]=PAPERS[S.paper],a=document.createElement('a');
+  a.href=URL.createObjectURL(makePdf(jpgs,W,H));a.download=list.length>1?'tehillim-14-pages.pdf':`tehillim-p${list[0].p}.pdf`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ }catch(e){$('info').textContent='Could not make the PDF: '+e}
+ btn.disabled=false;btn.textContent=label;
+}
 function draw(){
  const [,W,H]=PAPERS[S.paper],m=S.m,key=S.level?'level':'raw';
  const aw=Math.max(.5,W-m.inner-m.outer),ah=Math.max(.5,H-m.top-m.bottom);
  let mw=0,mh=0,pw=0,ph=0;
- for(const q of PAGES){const b=q[key];if(b.w>mw){mw=b.w;pw=q.p}if(b.h>mh){mh=b.h;ph=q.p}}
+ for(const q of PAGES){const b=q[key];if(b.w>mw){mw=b.w;pw=q.p}if(b.hm>mh){mh=b.hm;ph=q.p}}
  const k=Math.min(aw/mw,ah/mh),byH=ah/mh<=aw/mw;
  const q=PAGES.find(x=>x.p===S.page)||PAGES[0],b=q[key];
  const land=matchMedia('(orientation:landscape) and (max-height:600px)').matches;
@@ -84,11 +129,12 @@ function draw(){
  $('gt').style.top=(m.top*ppi-2)+'px';$('gb').style.top=((H-m.bottom)*ppi+2)+'px';
  $('gi').style.left=((odd?W-m.inner:m.inner)*ppi+(odd?2:-2))+'px';$('go').style.left=((odd?m.outer:W-m.outer)*ppi+(odd?-2:2))+'px';
  for(const g of document.querySelectorAll('.g'))g.style.display=S.lines?'':'none';
- const side=aw-mw*k,low=ah-b.h*k;
+ const side=aw-mw*k,low=ah-b.hm*k,note=(b.h-b.hm)*k,edge=H-m.top-b.h*k;
  $('info').innerHTML=`<b>${k.toFixed(2)}× the book's size</b> · letters about ${(k*0.157*25.4).toFixed(1)} mm<br>`+
   (byH?`Height sets the size (page ${ph}). ${side>.03?`Extra space at the sides: ${(side/2).toFixed(2)} in each.`:''}`
       :`Width sets the size (page ${pw}).`)+
-  `<br>Page ${q.p}${q.note?' (footnote)':''}: ${low.toFixed(2)} in free above the bottom line. ${odd?'Spine on the right.':'Spine on the left.'}`;
+  `<br>Page ${q.p}: ${Math.max(0,low).toFixed(2)} in free above the bottom line. ${odd?'Spine on the right.':'Spine on the left.'}`+
+  (q.note?`<br>Footnote hangs ${note.toFixed(2)} in below the text, ${edge.toFixed(2)} in from the paper's edge.`+(edge<.25?' <b style="color:#d33">Too close to the edge to print.</b>':''):'');
  for(const n in NAMES){$('r_'+n).value=m[n];$('v_'+n).textContent=m[n].toFixed(2)}
  $('lvl').className=S.level?'on':'';$('lines').className=S.lines?'on':'';
  $('pg').value=q.p;$('paperSel').value=S.paper;save();
@@ -114,6 +160,8 @@ $('lvl').onclick=()=>{S.level=!S.level;draw()};$('lines').onclick=()=>{S.lines=!
 document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{S.m={...PRE[b.dataset.pre]};draw()});
 $('pg').onchange=e=>{S.page=+e.target.value;draw()};
 const step=d=>{const i=PAGES.findIndex(q=>q.p===S.page);S.page=PAGES[(i+d+PAGES.length)%PAGES.length].p;draw()};
+$('pdf1').onclick=e=>PAGES.length&&savePdf([PAGES.find(q=>q.p===S.page)||PAGES[0]],e.target);
+$('pdfAll').onclick=e=>PAGES.length&&savePdf(PAGES,e.target);
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 addEventListener('resize',()=>PAGES.length&&draw());
 fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{PAGES=d;for(const q of d)$('pg').add(new Option('Page '+q.p+(q.note?' *':''),q.p));draw()})
