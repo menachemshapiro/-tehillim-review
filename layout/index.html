@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tehillim: size and margins</title>
+<style>
+:root{--bg:#e8e6e1;--fg:#1d1d1b;--panel:#fff;--line:#c9c6be}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1e;--fg:#eee;--panel:#2a2a2d;--line:#444}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.35 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+#app{display:flex;flex-direction:column;gap:8px;padding:8px;max-width:1100px;margin:auto}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,select{font:inherit;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}
+button.on{background:#2f6fed;color:#fff;border-color:#2f6fed}
+#stage{display:flex;justify-content:center}
+#paper{position:relative;background:#fff;box-shadow:0 2px 10px #0004;overflow:hidden;touch-action:pan-y}
+#paper img{position:absolute;display:block}
+.g{position:absolute;touch-action:none;z-index:2}
+.g::after{content:"";position:absolute}
+.g.h{left:0;right:0;height:28px;margin-top:-14px;cursor:ns-resize}
+.g.h::after{left:0;right:0;top:13px;border-top:2px dashed currentColor}
+.g.v{top:0;bottom:0;width:28px;margin-left:-14px;cursor:ew-resize}
+.g.v::after{top:0;bottom:0;left:13px;border-left:2px dashed currentColor}
+#gt,#gb{color:#e0701b}#gi{color:#c2185b}#go{color:#1565c0}
+label{display:grid;grid-template-columns:70px 44px 1fr 44px 52px;gap:6px;align-items:center}
+input[type=range]{width:100%;min-height:44px}
+label button{padding:0}
+#info{background:var(--panel);border-radius:8px;padding:8px 10px}
+#info b{font-size:17px}
+@media (orientation:landscape) and (max-height:600px){
+ #app{flex-direction:row;align-items:flex-start}
+ #left{position:sticky;top:8px}
+ #right{flex:1}
+}
+#right{display:flex;flex-direction:column;gap:8px}
+small{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="left">
+  <div class="row" style="justify-content:center;margin-bottom:6px">
+   <button id="next">‹ next</button><select id="pg"></select><button id="prev">prev ›</button>
+  </div>
+  <div id="stage"><div id="paper">
+   <img id="im" alt="page">
+   <div class="g h" id="gt"></div><div class="g h" id="gb"></div><div class="g v" id="gi"></div><div class="g v" id="go"></div>
+  </div></div>
+ </div>
+ <div id="right">
+  <div id="info"></div>
+  <div class="row"><select id="paperSel"></select><button id="lvl" class="on">Level margins</button><button id="lines" class="on">Guide lines</button></div>
+  <div id="sliders"></div>
+  <div class="row">Start from:
+   <button data-pre="book">Like the book</button><button data-pre="half">Half inch</button><button data-pre="dec13">Dec 13 plan</button></div>
+  <small>Drag a dashed line or use the sliders. The page is only enlarged or shrunk as one picture; no line changes.
+  One size for all pages: the largest at which the widest and tallest of these 14 pages fit. Pages 101, 104 and 169 have footnotes.
+  Inches. Preview at low resolution.</small>
+ </div>
+</div>
+<script>
+const PAPERS={letter:['US Letter 8.5 × 11',8.5,11],a4:['A4 8.27 × 11.69',8.27,11.69],p710:['7 × 10',7,10],p69:['6 × 9',6,9],book:['About the book, 5.1 × 7.8',5.1,7.8]};
+const PRE={book:{top:.3,bottom:.4,inner:.45,outer:.27},half:{top:.5,bottom:.5,inner:.75,outer:.5},dec13:{top:.85,bottom:1.1,inner:1.6,outer:1.3}};
+const NAMES={top:'Top',bottom:'Bottom',inner:'Inside',outer:'Outside'};
+let S={paper:'letter',m:{...PRE.half},page:169,level:true,lines:true},PAGES=[];
+try{const s=JSON.parse(localStorage.getItem('layout1'));if(s&&PAPERS[s.paper])S={...S,...s}}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem('layout1',JSON.stringify(S))}catch(e){}}
+function draw(){
+ const [,W,H]=PAPERS[S.paper],m=S.m,key=S.level?'level':'raw';
+ const aw=Math.max(.5,W-m.inner-m.outer),ah=Math.max(.5,H-m.top-m.bottom);
+ let mw=0,mh=0,pw=0,ph=0;
+ for(const q of PAGES){const b=q[key];if(b.w>mw){mw=b.w;pw=q.p}if(b.h>mh){mh=b.h;ph=q.p}}
+ const k=Math.min(aw/mw,ah/mh),byH=ah/mh<=aw/mw;
+ const q=PAGES.find(x=>x.p===S.page)||PAGES[0],b=q[key];
+ const land=matchMedia('(orientation:landscape) and (max-height:600px)').matches;
+ let ppi=Math.min(land?(innerHeight-70)/H:(Math.min(innerWidth,700)-20)/W, land?(innerWidth*.55)/W:(innerHeight*.66)/H);
+ const P=$('paper');P.style.width=W*ppi+'px';P.style.height=H*ppi+'px';
+ const odd=q.p%2===1, ml=odd?m.outer:m.inner, mr=odd?m.inner:m.outer;
+ const im=$('im');if(!im.src.endsWith(b.f))im.src=b.f;
+ im.style.width=b.w*k*ppi+'px';im.style.left=(ml+(aw-b.w*k)/2)*ppi+'px';im.style.top=m.top*ppi+'px';
+ // each guide sits 2px outside its margin, so it never covers the ink it bounds
+ $('gt').style.top=(m.top*ppi-2)+'px';$('gb').style.top=((H-m.bottom)*ppi+2)+'px';
+ $('gi').style.left=((odd?W-m.inner:m.inner)*ppi+(odd?2:-2))+'px';$('go').style.left=((odd?m.outer:W-m.outer)*ppi+(odd?-2:2))+'px';
+ for(const g of document.querySelectorAll('.g'))g.style.display=S.lines?'':'none';
+ const side=aw-mw*k,low=ah-b.h*k;
+ $('info').innerHTML=`<b>${k.toFixed(2)}× the book's size</b> · letters about ${(k*0.157*25.4).toFixed(1)} mm<br>`+
+  (byH?`Height sets the size (page ${ph}). ${side>.03?`Extra space at the sides: ${(side/2).toFixed(2)} in each.`:''}`
+      :`Width sets the size (page ${pw}).`)+
+  `<br>Page ${q.p}${q.note?' (footnote)':''}: ${low.toFixed(2)} in free above the bottom line. ${odd?'Spine on the right.':'Spine on the left.'}`;
+ for(const n in NAMES){$('r_'+n).value=m[n];$('v_'+n).textContent=m[n].toFixed(2)}
+ $('lvl').className=S.level?'on':'';$('lines').className=S.lines?'on':'';
+ $('pg').value=q.p;$('paperSel').value=S.paper;save();
+}
+function setM(n,v){S.m[n]=Math.round(Math.min(2.5,Math.max(.1,v))*100)/100;draw()}
+for(const n in NAMES){
+ const l=document.createElement('label');
+ l.innerHTML=`<span>${NAMES[n]}</span><button type="button">−</button><input type="range" id="r_${n}" min="0.1" max="2.5" step="0.05"><button type="button">+</button><span id="v_${n}"></span>`;
+ $('sliders').appendChild(l);const [mi,pl]=l.querySelectorAll('button');
+ mi.onclick=e=>{e.preventDefault();setM(n,S.m[n]-.05)};pl.onclick=e=>{e.preventDefault();setM(n,S.m[n]+.05)};
+ l.querySelector('input').oninput=e=>setM(n,+e.target.value);
+}
+for(const [id,edge] of [['gt','top'],['gb','bottom'],['gi','inner'],['go','outer']]){
+ const g=$(id);
+ g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);
+  g.onpointermove=ev=>{const [,W,H]=PAPERS[S.paper],r=$('paper').getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*W,y=(ev.clientY-r.top)/r.height*H,odd=S.page%2===1;
+   setM(edge,edge==='top'?y:edge==='bottom'?H-y:edge==='inner'?(odd?W-x:x):(odd?x:W-x))};
+  g.onpointerup=g.onpointercancel=()=>{g.onpointermove=null}};
+}
+for(const k in PAPERS)$('paperSel').add(new Option(PAPERS[k][0],k));
+$('paperSel').onchange=e=>{S.paper=e.target.value;draw()};
+$('lvl').onclick=()=>{S.level=!S.level;draw()};$('lines').onclick=()=>{S.lines=!S.lines;draw()};
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{S.m={...PRE[b.dataset.pre]};draw()});
+$('pg').onchange=e=>{S.page=+e.target.value;draw()};
+const step=d=>{const i=PAGES.findIndex(q=>q.p===S.page);S.page=PAGES[(i+d+PAGES.length)%PAGES.length].p;draw()};
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+addEventListener('resize',()=>PAGES.length&&draw());
+fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{PAGES=d;for(const q of d)$('pg').add(new Option('Page '+q.p+(q.note?' *':''),q.p));draw()})
+ .catch(e=>{$('info').textContent='Could not load the pages: '+e});
+</script>
+</body>
+</html>
