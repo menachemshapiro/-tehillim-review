@@ -75,8 +75,8 @@ function place(q){
  const k=Math.min(aw/Math.max(...PAGES.map(x=>x[key].w)),ah/Math.max(...PAGES.map(x=>x[key].hm)));
  const b=q[key],ml=q.p%2===1?m.outer:m.inner;
  const x=ml+(aw-b.w*k)/2,n=b.foot;
- // a footnote always starts below the bottom margin line, at its printed place or lower
- const foot=n&&{f:n.f,x:x+n.x*k,y:Math.max(m.top+n.y*k,m.top+ah+.04),w:n.w*k,h:n.h*k};
+ // a footnote stays at its printed distance under its own page's text; it does not count in the size
+ const foot=n&&{f:n.f,x:x+n.x*k,y:m.top+n.y*k,w:n.w*k,h:n.h*k};
  return {W,H,f:b.f,x,y:m.top,w:b.w*k,h:b.h*k,foot};
 }
 function makePdf(jpgs,W,H){            // a small PDF: one full-page JPEG per page, the page at its true size in points
@@ -140,7 +140,7 @@ function draw(){
   (byH?`Height sets the size (page ${ph}). ${side>.03?`Extra space at the sides: ${(side/2).toFixed(2)} in each.`:''}`
       :`Width sets the size (page ${pw}).`)+
   `<br>Page ${q.p}: ${Math.max(0,low).toFixed(2)} in free above the bottom line. ${odd?'Spine on the right.':'Spine on the left.'}`+
-  (f?`<br>Footnote reaches ${note.toFixed(2)} in below the bottom margin line, ${edge.toFixed(2)} in from the paper's edge.`+(edge<.25?' <b style="color:#d33">Too close to the edge to print.</b>':''):'');
+  (f?`<br>Footnote ${note>0?`reaches ${note.toFixed(2)} in below the bottom margin line`:'is inside the margins'}, ${edge.toFixed(2)} in from the paper's edge.`+(edge<.25?' <b style="color:#d33">Too close to the edge to print.</b>':''):'');
  for(const n in NAMES){$('r_'+n).value=m[n];$('v_'+n).textContent=m[n].toFixed(2)}
  $('lvl').className=S.level?'on':'';$('lines').className=S.lines?'on':'';
  $('pg').value=q.p;$('paperSel').value=S.paper;save();
