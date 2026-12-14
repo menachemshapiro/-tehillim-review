@@ -56,7 +56,8 @@ small{opacity:.75}
   <div class="row">Start from:
    <button data-pre="book">Like the book</button><button data-pre="half">Half inch</button><button data-pre="dec13">Dec 13 plan</button></div>
   <small>Drag a dashed line or use the sliders. The page is only enlarged or shrunk as one picture; no line changes.
-  One size for all pages: the largest at which the widest and tallest of these 14 pages fit. Footnotes (pages 101, 104, 169)
+  Every page is first sized so its line spacing and line width match the others (one adjustment per whole page; nothing inside
+  a page moves). Then one size for all pages: the largest at which the widest and tallest of these 14 pages fit. Footnotes (pages 101, 104, 169)
   hang in the bottom margin and do not count in the size. Print the PDF at 100% ("actual size"), not "fit to page".
   Inches. Preview at low resolution.</small>
  </div>
@@ -116,6 +117,7 @@ async function savePdf(list,btn){
  }catch(e){$('info').textContent='Could not make the PDF: '+e}
  btn.disabled=false;btn.textContent=label;
 }
+const pc=s=>(s>=1?'+':'−')+Math.abs((s-1)*100).toFixed(1)+'%';
 function draw(){
  const [,W,H]=PAPERS[S.paper],m=S.m,key=S.level?'level':'raw';
  const aw=Math.max(.5,W-m.inner-m.outer),ah=Math.max(.5,H-m.top-m.bottom);
@@ -128,9 +130,9 @@ function draw(){
  const P=$('paper');P.style.width=W*ppi+'px';P.style.height=H*ppi+'px';
  const odd=q.p%2===1, ml=odd?m.outer:m.inner, mr=odd?m.inner:m.outer;
  const im=$('im');if(!im.src.endsWith(b.f))im.src=b.f;
- im.style.width=b.w*k*ppi+'px';im.style.left=(ml+(aw-b.w*k)/2)*ppi+'px';im.style.top=m.top*ppi+'px';
+ im.style.width=b.w*k*ppi+'px';im.style.height=b.h*k*ppi+'px';im.style.left=(ml+(aw-b.w*k)/2)*ppi+'px';im.style.top=m.top*ppi+'px';
  const nt=$('nt'),f=place(q).foot;nt.style.display=f?'':'none';
- if(f){if(!nt.src.endsWith(f.f))nt.src=f.f;nt.style.width=f.w*ppi+'px';nt.style.left=f.x*ppi+'px';nt.style.top=f.y*ppi+'px'}
+ if(f){if(!nt.src.endsWith(f.f))nt.src=f.f;nt.style.width=f.w*ppi+'px';nt.style.height=f.h*ppi+'px';nt.style.left=f.x*ppi+'px';nt.style.top=f.y*ppi+'px'}
  // each guide sits 2px outside its margin, so it never covers the ink it bounds
  $('gt').style.top=(m.top*ppi-2)+'px';$('gb').style.top=((H-m.bottom)*ppi+2)+'px';
  $('gi').style.left=((odd?W-m.inner:m.inner)*ppi+(odd?2:-2))+'px';$('go').style.left=((odd?m.outer:W-m.outer)*ppi+(odd?-2:2))+'px';
@@ -139,7 +141,7 @@ function draw(){
  $('info').innerHTML=`<b>${k.toFixed(2)}× the book's size</b> · letters about ${(k*0.157*25.4).toFixed(1)} mm<br>`+
   (byH?`Height sets the size (page ${ph}). ${side>.03?`Extra space at the sides: ${(side/2).toFixed(2)} in each.`:''}`
       :`Width sets the size (page ${pw}).`)+
-  `<br>Page ${q.p}: ${Math.max(0,low).toFixed(2)} in free above the bottom line. ${odd?'Spine on the right.':'Spine on the left.'}`+
+  `<br>Page ${q.p}: sized by its own lines (${pc(b.sx)} across, ${pc(b.sy)} down). ${Math.max(0,low).toFixed(2)} in free above the bottom line. ${odd?'Spine on the right.':'Spine on the left.'}`+
   (f?`<br>Footnote ${note>0?`reaches ${note.toFixed(2)} in below the bottom margin line`:'is inside the margins'}, ${edge.toFixed(2)} in from the paper's edge.`+(edge<.25?' <b style="color:#d33">Too close to the edge to print.</b>':''):'');
  for(const n in NAMES){$('r_'+n).value=m[n];$('v_'+n).textContent=m[n].toFixed(2)}
  $('lvl').className=S.level?'on':'';$('lines').className=S.lines?'on':'';
