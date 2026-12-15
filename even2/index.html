@@ -5,12 +5,12 @@ body{font:16px/1.4 system-ui,sans-serif;margin:0;padding:8px;color:#111;backgrou
 .sp{display:flex;flex-direction:row-reverse;gap:6px;justify-content:center} .sp img{width:49%;max-width:700px;background:#fff;box-shadow:0 1px 4px #999}
 @media (max-width:700px){.sp{flex-direction:column}.sp img{width:100%}} .k{font-size:13px;color:#555}
 </style></head><body><div class="bar"><button id="nx">&larr; Next</button><select id="pg"></select><button id="pv">Prev &rarr;</button>
-<span class="k">Two pages side by side as the book opens (the even page on the right). Each rebuilt page enlarged whole (one factor across, one down); only the page numbers redrawn (one set of digits, averaged from the print). Version 12142251.</span></div>
+<span class="k">Two pages side by side as the book opens (the even page on the right). Even margins (Dec 15): lines slid whole, spaces changed by 0.2 mm at most, headers level and centred, page numbers in one place. Version 12151320.</span></div>
 <div class="sp" id="sp"></div><script>
 const P=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185];let i=0;const pg=document.getElementById('pg');
 const spreads=[];{const S=new Set(P);for(let e=P[0]-P[0]%2;e<=P[P.length-1];e+=2)if(S.has(e)||S.has(e+1))spreads.push([S.has(e)?e:null,S.has(e+1)?e+1:null])}
 spreads.forEach((s,k)=>{const o=document.createElement('option');o.value=k;o.textContent='pages '+s.filter(x=>x).join(', ');pg.appendChild(o)});
-const V='12142251',u=p=>'img/p'+String(p).padStart(3,'0')+'.jpg',q=p=>u(p)+(location.search?location.search+'&':'?')+'v='+V;
+const V='12151320',u=p=>'img/p'+String(p).padStart(3,'0')+'.jpg',q=p=>u(p)+(location.search?location.search+'&':'?')+'v='+V;
 function im(p){const e=document.createElement('img');if(!p){e.style.visibility='hidden';return e}e.src=q(p);e.onerror=()=>{if(location.search&&!e.dataset.f){e.dataset.f=1;e.src=u(p)+'?v='+V}};e.alt='page '+p;return e}
 function show(){const s=spreads[i],sp=document.getElementById('sp');sp.innerHTML='';sp.appendChild(im(s[0]));sp.appendChild(im(s[1]));pg.value=i;
 const n=spreads[i+1];if(n)n.forEach(p=>{if(p)(new Image()).src=q(p)})}
