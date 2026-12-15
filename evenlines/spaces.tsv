@@ -140,7 +140,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 12	10	7:10	וכליות	אלהים	between words	4.66	4.63	-0.04
 12	10	7:10	אלהים	צדיק	between words	2.57	2.53	-0.04
 12	10	7:10	צדיק	:	beside a colon	1.88	1.84	-0.04
-12	11		יא	מגני	beside a number or paseq	1.0	0.96	-0.04
+12	11		יא	מגני	beside a number or paseq	0.96	0.92	-0.04
 12	11	7:11	מגני	עלאלהים	between words	1.55	1.51	-0.04
 12	11	7:11	עלאלהים	מושיע	between words	3.0	2.96	-0.04
 12	11	7:11	מושיע	ישרילב	between words	2.49	2.45	-0.04
@@ -198,7 +198,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 20	5	16:10	לראות	שחת	between words	3.32	3.3	-0.02
 20	5	16:10	שחת	:	beside a colon	1.03	1.01	-0.02
 20	5	16:10	:	יא	beside a colon	4.01	3.99	-0.02
-20	5	16:10	יא	תודיעני	beside a number or paseq	2.37	2.35	-0.02
+20	5	16:10	יא	תודיעני	beside a number or paseq	2.33	2.31	-0.02
 20	5	16:11	תודיעני	ארח	between words	3.54	3.52	-0.02
 20	5	16:11	ארח	חיים	between words	3.32	3.3	-0.02
 22	1	18:4	אושע	:	beside a colon	2.08	2.04	-0.04
@@ -332,7 +332,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 22	17	18:20	חפץ	בי	between words	3.55	3.51	-0.04
 22	17	18:20	בי	:	beside a colon	1.2	1.18	-0.02
 22	17	18:20	:	כא	beside a colon	4.35	4.33	-0.02
-22	17	18:20	כא	יגמלני	beside a number or paseq	1.63	1.61	-0.02
+22	17	18:20	כא	יגמלני	beside a number or paseq	1.59	1.57	-0.02
 22	17	18:21	יגמלני	יי	between words	2.43	2.41	-0.02
 22	17	18:21	יי	כצדקי	between words	2.51	2.49	-0.02
 23	10	18:31	הוא	לכל	between words	1.08	1.04	-0.04
@@ -463,7 +463,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 28	3	22:10	מבטיחי	עלשדי	between words	2.57	2.49	-0.08
 28	4	22:10	אמי	:	beside a colon	1.7	1.65	-0.06
 28	4	22:10	:	יא	beside a colon	2.67	2.61	-0.06
-28	4	22:10	יא	עליך	beside a number or paseq	2.47	2.41	-0.06
+28	4	22:10	יא	עליך	beside a number or paseq	2.43	2.37	-0.06
 28	4	22:11	עליך	השלכתי	between words	1.82	1.76	-0.06
 28	4	22:11	השלכתי	מרחם	between words	1.63	1.57	-0.06
 28	4	22:11	מרחם	מבטן	between words	2.08	2.02	-0.06
@@ -610,7 +610,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 32	3	25:20	כיחסיתי	בך	between words	1.63	1.53	-0.1
 32	3	25:20	בך	:	beside a colon	1.16	1.02	-0.14
 32	3	25:20	:	כא	beside a colon	2.61	2.47	-0.14
-32	3	25:20	כא	תםוישר	beside a number or paseq	2.35	2.25	-0.1
+32	3	25:20	כא	תםוישר	beside a number or paseq	2.31	2.21	-0.1
 32	4	25:21	יצרוני	כי	between words	3.47	3.27	-0.2
 32	4	25:21	כי	קויתיך	between words	2.55	2.45	-0.1
 32	4	25:21	קויתיך	:	beside a colon	1.22	1.08	-0.14
@@ -717,7 +717,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 35	10	29:8	ט	קול	beside a number or paseq	1.01	1.03	0.02
 35	12	29:10	לעולם	:	beside a colon	0.2	0.24	0.04
 35	12	29:10	:	יא	beside a colon	1.03	1.07	0.04
-35	12	29:10	יא	יהוה	beside a number or paseq	0.1	0.14	0.04
+35	12	29:10	יא	יהוה	beside a number or paseq	0.06	0.1	0.04
 35	12	29:11	יהוה	עז	between words	0.58	0.61	0.04
 35	12	29:11	עז	לעמו	between words	0.65	0.69	0.04
 35	12	29:11	לעמו	יתן	between words	1.09	1.11	0.02
@@ -837,7 +837,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 40	1	33:10	מחשבות	עמים	between words	1.65	1.59	-0.06
 40	1	33:10	עמים	:	beside a colon	1.22	1.16	-0.06
 40	1	33:10	:	יא	beside a colon	1.1	1.06	-0.04
-40	1	33:10	יא	עצת	beside a number or paseq	1.16	1.12	-0.04
+40	1	33:10	יא	עצת	beside a number or paseq	1.12	1.08	-0.04
 40	1	33:11	עצת	יהוה	between words	1.7	1.67	-0.04
 40	1	33:11	יהוה	לעולם	between words	1.61	1.57	-0.04
 40	1	33:11	לעולם	תעמד	between words	1.04	1.0	-0.04
@@ -902,7 +902,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 40	10	33:20	ומגננו	הוא	between words	2.51	2.47	-0.04
 40	10	33:20	הוא	:	beside a colon	1.31	1.27	-0.04
 40	10	33:20	:	כא	beside a colon	4.0	3.98	-0.02
-40	10	33:20	כא	כיבו	beside a number or paseq	2.37	2.35	-0.02
+40	10	33:20	כא	כיבו	beside a number or paseq	2.33	2.31	-0.02
 40	10	33:21	כיבו	ישמח	between words	2.94	2.92	-0.02
 40	10	33:21	ישמח	לבנו	between words	2.47	2.45	-0.02
 40	10	33:21	לבנו	כי	between words	3.55	3.53	-0.02
@@ -1014,7 +1014,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 44	9	36:10	באורך	נראהאור	between words	3.53	3.55	0.02
 44	9	36:10	נראהאור	:	beside a colon	1.25	1.27	0.02
 44	9	36:10	:	יא	beside a colon	2.45	2.47	0.02
-44	9	36:10	יא	משך	beside a number or paseq	3.35	3.37	0.02
+44	9	36:10	יא	משך	beside a number or paseq	3.31	3.33	0.02
 44	14		ב	כי	beside a number or paseq	2.39	2.41	0.02
 44	14	37:2	כי	כחציר	between words	2.45	2.47	0.02
 44	14	37:2	כחציר	מהרה	between words	2.57	2.59	0.02
@@ -1085,7 +1085,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 45	16	37:20	כלו	בעשן	between words	1.16	1.2	0.04
 45	17	37:20	כלו	:	beside a colon	0.92	0.98	0.06
 45	17	37:20	:	כא	beside a colon	2.55	2.61	0.06
-45	17	37:20	כא	לוה	beside a number or paseq	3.3	3.36	0.06
+45	17	37:20	כא	לוה	beside a number or paseq	3.26	3.32	0.06
 45	17	37:21	לוה	רשע	between words	3.36	3.42	0.06
 45	17	37:21	רשע	ולא	between words	3.59	3.65	0.06
 45	17	37:21	ולא	ישלם	between words	3.53	3.59	0.06
@@ -1207,7 +1207,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 63	8	51:10	עצמות	דכית	between words	3.05	3.07	0.02
 63	8	51:10	דכית	:	beside a colon	1.43	1.45	0.02
 63	8	51:10	:	יא	beside a colon	2.41	2.43	0.02
-63	8	51:10	יא	הסתר	beside a number or paseq	1.43	1.45	0.02
+63	8	51:10	יא	הסתר	beside a number or paseq	1.39	1.41	0.02
 63	8	51:11	הסתר	פניך	between words	1.55	1.57	0.02
 63	9	51:11	מחטאי	וכלעונתי	between words	2.47	2.51	0.04
 63	9	51:11	וכלעונתי	מחה	between words	1.49	1.53	0.04
@@ -1280,7 +1280,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 67	1	55:10	וריב	בעיר	between words	3.4	3.44	0.04
 67	1	55:10	בעיר	:	beside a colon	2.53	2.57	0.04
 67	1	55:10	:	יא	beside a colon	4.0	4.04	0.04
-67	1	55:10	יא	יומם	beside a number or paseq	2.43	2.47	0.04
+67	1	55:10	יא	יומם	beside a number or paseq	2.39	2.43	0.04
 67	2	55:11	ולילה	יסובבה	between words	4.57	4.59	0.02
 67	2	55:11	יסובבה	עלחומתיה	between words	5.26	5.28	0.02
 67	2	55:11	עלחומתיה	ואון	between words	3.94	3.96	0.02
@@ -1399,7 +1399,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 81	4	68:20	ישועתנו	סלה	between words	2.41	2.35	-0.06
 81	4	68:20	סלה	:	beside a colon	2.23	2.18	-0.06
 81	4	68:20	:	כא	beside a colon	2.19	2.16	-0.04
-81	4	68:20	כא	האל	beside a number or paseq	1.55	1.51	-0.04
+81	4	68:20	כא	האל	beside a number or paseq	1.51	1.47	-0.04
 81	4	68:21	האל	|	beside a number or paseq	2.21	2.18	-0.04
 81	4	68:21	|	לנו	beside a number or paseq	2.18	2.14	-0.04
 81	4	68:21	לנו	אל	between words	2.0	1.96	-0.04
@@ -1487,7 +1487,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 81	15	68:30	מלכים	שי	between words	4.47	4.43	-0.04
 81	15	68:30	שי	:	beside a colon	2.59	2.55	-0.04
 81	15	68:30	:	לא	beside a colon	3.94	3.9	-0.04
-81	15	68:30	לא	גער	beside a number or paseq	2.37	2.33	-0.04
+81	15	68:30	לא	גער	beside a number or paseq	2.33	2.29	-0.04
 81	15	68:31	גער	חית	between words	4.53	4.49	-0.04
 81	15	68:31	חית	קנה	between words	3.43	3.39	-0.04
 81	15	68:31	קנה	עדת	between words	4.45	4.43	-0.02
@@ -1613,7 +1613,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 82	16	69:10	חורפיך	נפלו	between words	3.53	3.47	-0.06
 82	16	69:10	נפלו	עלי	between words	2.43	2.39	-0.04
 82	16	69:10	עלי	:	beside a colon	1.14	1.1	-0.04
-83	1		יא	ואבכה	beside a number or paseq	1.96	1.98	0.02
+83	1		יא	ואבכה	beside a number or paseq	1.93	1.95	0.02
 83	1	69:11	ואבכה	בצום	between words	2.62	2.64	0.02
 83	1	69:11	בצום	נפשי	between words	2.54	2.56	0.02
 83	1	69:11	נפשי	ותהי	between words	2.56	2.58	0.02
@@ -1702,7 +1702,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 97	2	78:40	יעציבוהו	בישימון	between words	1.51	1.59	0.08
 97	2	78:40	בישימון	:	beside a colon	1.15	1.23	0.08
 97	2	78:40	:	מא	beside a colon	1.04	1.09	0.06
-97	2	78:40	מא	וישובו	beside a number or paseq	0.68	0.74	0.06
+97	2	78:40	מא	וישובו	beside a number or paseq	0.64	0.7	0.06
 97	8	78:46	לארבה	:	beside a colon	1.17	1.19	0.02
 97	8	78:46	:	מז	beside a colon	2.43	2.45	0.02
 97	8	78:46	מז	יהרג	beside a number or paseq	3.18	3.2	0.02
@@ -1750,7 +1750,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 98	8	78:64	בחרב	נפלו	between words	2.56	2.58	0.02
 98	14	78:70	צאן	:	beside a colon	1.06	1.04	-0.02
 98	14	78:70	:	עא	beside a colon	2.39	2.37	-0.02
-98	14	78:70	עא	מאחר	beside a number or paseq	3.19	3.17	-0.02
+98	14	78:70	עא	מאחר	beside a number or paseq	3.15	3.13	-0.02
 98	14	78:71	מאחר	עלות	between words	3.57	3.55	-0.02
 98	14	78:71	עלות	הביאו	between words	4.44	4.42	-0.02
 98	14	78:71	הביאו	לרעות	between words	3.37	3.35	-0.02
@@ -1845,7 +1845,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 102	4	81:10	תשתחוה	לאל	between words	4.49	4.45	-0.04
 102	4	81:10	לאל	נכר	between words	3.53	3.49	-0.04
 102	4	81:10	נכר	:	beside a colon	1.76	1.72	-0.04
-102	5		יא	אנכי	beside a number or paseq	2.45	2.41	-0.04
+102	5		יא	אנכי	beside a number or paseq	2.41	2.37	-0.04
 102	5	81:11	אנכי	|	beside a number or paseq	2.29	2.25	-0.04
 102	5	81:11	|	יהוה	beside a number or paseq	2.19	2.16	-0.04
 102	5	81:11	יהוה	אלהיך	between words	2.08	2.04	-0.04
@@ -1917,7 +1917,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 114	8	91:10	ונגע	לאיקרב	between words	3.93	4.01	0.08
 114	8	91:10	לאיקרב	באהלך	between words	3.91	3.99	0.08
 114	8	91:10	באהלך	:	beside a colon	3.05	3.12	0.08
-114	9		יא	כי	beside a number or paseq	1.3	1.14	-0.16
+114	9		יא	כי	beside a number or paseq	1.26	1.1	-0.16
 114	9	91:11	כי	מלאכיו	between words	2.42	2.22	-0.2
 114	9	91:11	מלאכיו	יצוהלך	between words	3.1	2.91	-0.2
 114	9	91:11	יצוהלך	לשמרך	between words	2.53	2.34	-0.2
@@ -1979,7 +1979,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 125	17	103:20	בקול	דברו	between words	2.46	2.42	-0.04
 125	17	103:20	דברו	:	beside a colon	1.05	1.01	-0.04
 125	17	103:20	:	כא	beside a colon	1.33	1.29	-0.04
-125	17	103:20	כא	ברכו	beside a number or paseq	1.01	0.97	-0.04
+125	17	103:20	כא	ברכו	beside a number or paseq	0.97	0.93	-0.04
 125	17	103:21	ברכו	יהוה	between words	3.18	3.16	-0.02
 125	17	103:21	יהוה	כלצבאיו	between words	1.45	1.43	-0.02
 125	17	103:21	כלצבאיו	משרתיו	between words	2.44	2.42	-0.02
@@ -2073,7 +2073,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 138	16	109:30	רבים	אהללנו	between words	1.61	1.59	-0.02
 138	16	109:30	אהללנו	:	beside a colon	0.96	0.94	-0.02
 138	16	109:30	:	לא	beside a colon	1.25	1.23	-0.02
-138	16	109:30	לא	כייעמד	beside a number or paseq	0.8	0.78	-0.02
+138	16	109:30	לא	כייעמד	beside a number or paseq	0.76	0.74	-0.02
 138	16	109:31	כייעמד	לימין	between words	1.65	1.63	-0.02
 138	16	109:31	לימין	אביון	between words	1.41	1.39	-0.02
 140	14	112:9	צדקתו	עמדת	between words	1.61	1.63	0.02
@@ -2101,7 +2101,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 145	4	118:10	כי	אמילם	between words	1.62	1.6	-0.02
 145	4	118:10	אמילם	:	beside a colon	1.16	1.14	-0.02
 145	4	118:10	:	יא	beside a colon	1.36	1.34	-0.02
-145	4	118:10	יא	סבוני	beside a number or paseq	1.48	1.46	-0.02
+145	4	118:10	יא	סבוני	beside a number or paseq	1.44	1.42	-0.02
 145	4	118:11	סבוני	גם	between words	2.07	2.05	-0.02
 146	1	118:26	הבא	בשם	between words	3.96	4.04	0.08
 146	1	118:26	בשם	יהוה	between words	4.08	4.16	0.08
@@ -2240,7 +2240,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 153	17	119:150	מתורתך	רחקו	between words	2.49	2.55	0.06
 153	17	119:150	רחקו	:	beside a colon	1.0	1.06	0.06
 153	17	119:150	:	קנא	beside a colon	1.14	1.2	0.06
-153	17	119:150	קנא	קרוב	beside a number or paseq	2.39	2.45	0.06
+153	17	119:150	קנא	קרוב	beside a number or paseq	2.33	2.39	0.06
 153	17	119:151	קרוב	אתה	between words	2.49	2.55	0.06
 155	8	120:1	ויענני	:	beside a colon	1.11	1.13	0.02
 155	8	120:1	:	ב	beside a colon	2.49	2.51	0.02
@@ -2387,7 +2387,7 @@ page	line	verse	after_word	before_word	kind	before_mm	after_mm	change_mm
 169	1	139:20	לשוא	עריך	between words	2.57	2.63	0.06
 169	1	139:20	עריך	:	beside a colon	0.71	0.77	0.06
 169	1	139:20	:	כא	beside a colon	1.19	1.23	0.04
-169	1	139:20	כא	הלואמשנאיך	beside a number or paseq	1.35	1.38	0.04
+169	1	139:20	כא	הלואמשנאיך	beside a number or paseq	1.31	1.35	0.04
 169	1	139:21	הלואמשנאיך	יהוה	between words	2.69	2.73	0.04
 169	1	139:21	יהוה	|	beside a number or paseq	1.74	1.78	0.04
 169	2	139:21	אשנא	ובתקוממיך	between words	4.31	4.33	0.02
