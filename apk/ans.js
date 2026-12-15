@@ -1,7 +1,7 @@
 // apk_compare answers (Dec 15, §237): Same / Different / Note on every card; kept in this browser (localStorage, all psalm pages together);
 // "Copy answers" gives one text for the chat. A tap moves to the next card. Debug: the steps and what is stored.
 (function(){
-const K='apk-ans', T0=Date.now(), LOG=[];
+const K=window.APK_KEY||'apk-ans', T0=Date.now(), LOG=[];
 const $=s=>document.querySelector(s);
 const log=t=>{LOG.push('+'+((Date.now()-T0)/1000).toFixed(1)+'s '+t);const d=$('#dbg');if(d&&d.style.display==='block')d.textContent=LOG.join('\n')};
 let A={};try{A=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){log('read failed '+e)}
