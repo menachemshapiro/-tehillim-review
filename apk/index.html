@@ -1,186 +1,166 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Ohel Yosef Yitzchak app against our text</title><style>:root{color-scheme:light dark}body{font:15px/1.45 system-ui,sans-serif;margin:0 auto;max-width:900px;padding:10px}
 .card{border:1px solid #8886;border-radius:8px;padding:6px 8px;margin:10px 0}.card img{width:100%;max-width:800px;background:#fff;display:block}
 .he{font-size:21px}.k{color:#888;font-size:13px}.n{font-weight:700}.cap{display:flex;justify-content:space-between;color:#888;font-size:12px;max-width:800px}
-a{min-height:44px;display:inline-block;padding:8px 6px}table{border-collapse:collapse}td{padding:2px 8px;border-bottom:1px solid #8884}</style></head><body>
+a{min-height:44px;display:inline-block;padding:8px 6px}
+.b{display:flex;gap:8px;margin-top:6px}.b button{min-height:44px;flex:1;font-size:16px;border-radius:8px;border:1px solid #8888;background:Canvas;color:CanvasText}
+.card.same{background:#2a2a}.card.diff{background:#d443}.card.same .b [data-a=same]{background:#2a28;color:#fff}.card.diff .b [data-a=diff]{background:#d44c;color:#fff}
+textarea{width:100%;box-sizing:border-box;font-size:16px;margin-top:6px}.bar{position:sticky;top:0;background:Canvas;padding:4px 0;border-bottom:1px solid #8886;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar button{min-height:44px;font-size:15px}#cnt{font-size:13px;color:#888}#st{font-size:13px}#dbg{display:none;white-space:pre-wrap;font-size:11px}#out{display:none;width:100%;height:120px}table{border-collapse:collapse}td{padding:2px 8px;border-bottom:1px solid #8884}</style></head><body>
 <h1>The Ohel Yosef Yitzchak app (Android 3.1.12) against our text</h1>
-<p>The app is a new typesetting in the same typeface as our print, with (nearly) the same line breaks; its spacing, maqaf length and colon are its own and are not listed. Every word where a letter, vowel or accent seems to be in one and not the other has a card: 3969 words. Machine-found, not sorted by hand. On a sample of 14 cards about half were real, and the real ones were nearly all <b>metegs ours has and the app leaves out</b>: those are section A of each psalm (471 words). Section B (the rest) is mostly noise; a real difference there is rare.</p>
-<p class="k">Dec 15, first version. Answer in the chat by card number (e.g. "18-7 real, 18-8 nothing").</p>
+<p>The app is a new typesetting in the same typeface as our print, with (nearly) the same line breaks; its spacing, maqaf length and colon are its own and are not listed. Every word where a letter, vowel or accent seems to be in one and not the other has a card: 3372 words. Machine-found, not sorted by hand. Section A of each psalm: <b>metegs ours has and the app seems not to</b> (16 words), after a recheck: the app draws the meteg as a thin line pressed against the vowel, and where such a line is near ours it now counts as there (832 places taken off, owner's screenshots of Psalm 2). Section B: everything else, expected to hold much noise (the same sign drawn a little differently, a dot touching its letter, two letters touching).</p>
+<p>On every card: <b>Same</b> (no real difference, e.g. a sign only drawn a little differently), <b>Different</b> (a real difference), <b>Note</b>. Answers stay in this browser across all the pages; a tap moves on to the next card. When done (or any time) tap <b>Copy answers</b> and paste them in the chat.</p>
+<div class="bar"><button type="button" onclick="apkCopy()">Copy answers</button><button type="button" onclick="apkDebug()">Debug</button><span id="cnt"></span><span id="st"></span></div><textarea id="out"></textarea><pre id="dbg"></pre>
+<p><a href="prayers.html">The prayers before and after Tehillim (read by eye) →</a></p>
 <h2>Psalms</h2><table>
-<tr><td><a href="ch001.html">Psalm 1 (א)</a></td><td>A 1 · B 5</td><td></td></tr>
-<tr><td><a href="ch002.html">Psalm 2 (ב)</a></td><td>A 2 · B 26</td><td></td></tr>
-<tr><td><a href="ch003.html">Psalm 3 (ג)</a></td><td>A 1 · B 14</td><td></td></tr>
+<tr><td><a href="ch001.html">Psalm 1 (א)</a></td><td>A 0 · B 5</td><td></td></tr>
+<tr><td><a href="ch002.html">Psalm 2 (ב)</a></td><td>A 0 · B 24</td><td></td></tr>
+<tr><td><a href="ch003.html">Psalm 3 (ג)</a></td><td>A 0 · B 13</td><td></td></tr>
 <tr><td><a href="ch004.html">Psalm 4 (ד)</a></td><td>A 0 · B 13</td><td></td></tr>
-<tr><td><a href="ch005.html">Psalm 5 (ה)</a></td><td>A 4 · B 14</td><td></td></tr>
-<tr><td><a href="ch006.html">Psalm 6 (ו)</a></td><td>A 4 · B 17</td><td></td></tr>
-<tr><td><a href="ch007.html">Psalm 7 (ז)</a></td><td>A 2 · B 23</td><td></td></tr>
-<tr><td><a href="ch008.html">Psalm 8 (ח)</a></td><td>A 0 · B 19</td><td></td></tr>
-<tr><td><a href="ch009.html">Psalm 9 (ט)</a></td><td>A 11 · B 21</td><td></td></tr>
-<tr><td><a href="ch010.html">Psalm 10 (י)</a></td><td>A 1 · B 8</td><td>9 lines break differently</td></tr>
-<tr><td><a href="ch011.html">Psalm 11 (יא)</a></td><td>A 0 · B 11</td><td></td></tr>
-<tr><td><a href="ch012.html">Psalm 12 (יב)</a></td><td>A 3 · B 9</td><td></td></tr>
-<tr><td><a href="ch013.html">Psalm 13 (יג)</a></td><td>A 3 · B 4</td><td></td></tr>
-<tr><td><a href="ch014.html">Psalm 14 (יד)</a></td><td>A 1 · B 12</td><td></td></tr>
-<tr><td><a href="ch015.html">Psalm 15 (טו)</a></td><td>A 0 · B 12</td><td></td></tr>
-<tr><td><a href="ch016.html">Psalm 16 (טז)</a></td><td>A 2 · B 5</td><td>7 lines break differently</td></tr>
-<tr><td><a href="ch017.html">Psalm 17 (יז)</a></td><td>A 6 · B 26</td><td></td></tr>
-<tr><td><a href="ch018.html">Psalm 18 (יח)</a></td><td>A 11 · B 89</td><td></td></tr>
-<tr><td><a href="ch019.html">Psalm 19 (יט)</a></td><td>A 3 · B 22</td><td></td></tr>
-<tr><td><a href="ch020.html">Psalm 20 (כ)</a></td><td>A 6 · B 12</td><td></td></tr>
-<tr><td><a href="ch021.html">Psalm 21 (כא)</a></td><td>A 4 · B 5</td><td></td></tr>
-<tr><td><a href="ch022.html">Psalm 22 (כב)</a></td><td>A 2 · B 54</td><td></td></tr>
-<tr><td><a href="ch023.html">Psalm 23 (כג)</a></td><td>A 2 · B 11</td><td></td></tr>
-<tr><td><a href="ch024.html">Psalm 24 (כד)</a></td><td>A 2 · B 16</td><td></td></tr>
-<tr><td><a href="ch025.html">Psalm 25 (כה)</a></td><td>A 3 · B 34</td><td></td></tr>
-<tr><td><a href="ch026.html">Psalm 26 (כו)</a></td><td>A 2 · B 8</td><td>6 lines break differently</td></tr>
-<tr><td><a href="ch027.html">Psalm 27 (כז)</a></td><td>A 3 · B 28</td><td></td></tr>
-<tr><td><a href="ch028.html">Psalm 28 (כח)</a></td><td>A 2 · B 21</td><td></td></tr>
-<tr><td><a href="ch029.html">Psalm 29 (כט)</a></td><td>A 1 · B 21</td><td></td></tr>
-<tr><td><a href="ch030.html">Psalm 30 (ל)</a></td><td>A 0 · B 20</td><td></td></tr>
-<tr><td><a href="ch031.html">Psalm 31 (לא)</a></td><td>A 3 · B 63</td><td></td></tr>
-<tr><td><a href="ch032.html">Psalm 32 (לב)</a></td><td>A 1 · B 23</td><td></td></tr>
-<tr><td><a href="ch033.html">Psalm 33 (לג)</a></td><td>A 5 · B 40</td><td></td></tr>
-<tr><td><a href="ch034.html">Psalm 34 (לד)</a></td><td>A 4 · B 36</td><td></td></tr>
-<tr><td><a href="ch035.html">Psalm 35 (לה)</a></td><td>A 9 · B 29</td><td></td></tr>
-<tr><td><a href="ch036.html">Psalm 36 (לו)</a></td><td>A 1 · B 8</td><td>8 lines break differently</td></tr>
-<tr><td><a href="ch037.html">Psalm 37 (לז)</a></td><td>A 8 · B 59</td><td></td></tr>
-<tr><td><a href="ch038.html">Psalm 38 (לח)</a></td><td>A 5 · B 41</td><td></td></tr>
-<tr><td><a href="ch039.html">Psalm 39 (לט)</a></td><td>A 1 · B 24</td><td></td></tr>
-<tr><td><a href="ch040.html">Psalm 40 (מ)</a></td><td>A 8 · B 30</td><td></td></tr>
-<tr><td><a href="ch041.html">Psalm 41 (מא)</a></td><td>A 3 · B 14</td><td></td></tr>
-<tr><td><a href="ch042.html">Psalm 42 (מב)</a></td><td>A 1 · B 27</td><td></td></tr>
-<tr><td><a href="ch043.html">Psalm 43 (מג)</a></td><td>A 1 · B 10</td><td></td></tr>
-<tr><td><a href="ch044.html">Psalm 44 (מד)</a></td><td>A 2 · B 17</td><td>14 lines break differently</td></tr>
-<tr><td><a href="ch045.html">Psalm 45 (מה)</a></td><td>A 5 · B 17</td><td>9 lines break differently</td></tr>
-<tr><td><a href="ch046.html">Psalm 46 (מו)</a></td><td>A 0 · B 10</td><td></td></tr>
-<tr><td><a href="ch047.html">Psalm 47 (מז)</a></td><td>A 2 · B 6</td><td></td></tr>
-<tr><td><a href="ch048.html">Psalm 48 (מח)</a></td><td>A 2 · B 22</td><td></td></tr>
-<tr><td><a href="ch049.html">Psalm 49 (מט)</a></td><td>A 2 · B 24</td><td>6 lines break differently</td></tr>
-<tr><td><a href="ch050.html">Psalm 50 (נ)</a></td><td>A 3 · B 24</td><td></td></tr>
-<tr><td><a href="ch051.html">Psalm 51 (נא)</a></td><td>A 3 · B 12</td><td>8 lines break differently</td></tr>
-<tr><td><a href="ch052.html">Psalm 52 (נב)</a></td><td>A 3 · B 16</td><td></td></tr>
-<tr><td><a href="ch053.html">Psalm 53 (נג)</a></td><td>A 2 · B 9</td><td></td></tr>
-<tr><td><a href="ch054.html">Psalm 54 (נד)</a></td><td>A 2 · B 6</td><td></td></tr>
-<tr><td><a href="ch055.html">Psalm 55 (נה)</a></td><td>A 3 · B 32</td><td></td></tr>
-<tr><td><a href="ch056.html">Psalm 56 (נו)</a></td><td>A 1 · B 23</td><td></td></tr>
-<tr><td><a href="ch057.html">Psalm 57 (נז)</a></td><td>A 3 · B 23</td><td></td></tr>
-<tr><td><a href="ch058.html">Psalm 58 (נח)</a></td><td>A 7 · B 14</td><td></td></tr>
-<tr><td><a href="ch059.html">Psalm 59 (נט)</a></td><td>A 1 · B 14</td><td>11 lines break differently</td></tr>
-<tr><td><a href="ch060.html">Psalm 60 (ס)</a></td><td>A 2 · B 27</td><td></td></tr>
-<tr><td><a href="ch061.html">Psalm 61 (סא)</a></td><td>A 1 · B 25</td><td></td></tr>
+<tr><td><a href="ch005.html">Psalm 5 (ה)</a></td><td>A 0 · B 14</td><td></td></tr>
+<tr><td><a href="ch006.html">Psalm 6 (ו)</a></td><td>A 0 · B 17</td><td></td></tr>
+<tr><td><a href="ch007.html">Psalm 7 (ז)</a></td><td>A 0 · B 22</td><td></td></tr>
+<tr><td><a href="ch008.html">Psalm 8 (ח)</a></td><td>A 0 · B 18</td><td></td></tr>
+<tr><td><a href="ch009.html">Psalm 9 (ט)</a></td><td>A 0 · B 21</td><td></td></tr>
+<tr><td><a href="ch010.html">Psalm 10 (י)</a></td><td>A 0 · B 8</td><td>9 lines break differently</td></tr>
+<tr><td><a href="ch011.html">Psalm 11 (יא)</a></td><td>A 0 · B 10</td><td></td></tr>
+<tr><td><a href="ch012.html">Psalm 12 (יב)</a></td><td>A 0 · B 9</td><td></td></tr>
+<tr><td><a href="ch013.html">Psalm 13 (יג)</a></td><td>A 0 · B 4</td><td></td></tr>
+<tr><td><a href="ch014.html">Psalm 14 (יד)</a></td><td>A 0 · B 11</td><td></td></tr>
+<tr><td><a href="ch015.html">Psalm 15 (טו)</a></td><td>A 0 · B 11</td><td></td></tr>
+<tr><td><a href="ch016.html">Psalm 16 (טז)</a></td><td>A 0 · B 5</td><td>7 lines break differently</td></tr>
+<tr><td><a href="ch017.html">Psalm 17 (יז)</a></td><td>A 0 · B 25</td><td></td></tr>
+<tr><td><a href="ch018.html">Psalm 18 (יח)</a></td><td>A 1 · B 87</td><td></td></tr>
+<tr><td><a href="ch019.html">Psalm 19 (יט)</a></td><td>A 0 · B 22</td><td></td></tr>
+<tr><td><a href="ch020.html">Psalm 20 (כ)</a></td><td>A 0 · B 10</td><td></td></tr>
+<tr><td><a href="ch021.html">Psalm 21 (כא)</a></td><td>A 0 · B 5</td><td></td></tr>
+<tr><td><a href="ch022.html">Psalm 22 (כב)</a></td><td>A 0 · B 53</td><td></td></tr>
+<tr><td><a href="ch023.html">Psalm 23 (כג)</a></td><td>A 0 · B 11</td><td></td></tr>
+<tr><td><a href="ch024.html">Psalm 24 (כד)</a></td><td>A 0 · B 15</td><td></td></tr>
+<tr><td><a href="ch025.html">Psalm 25 (כה)</a></td><td>A 0 · B 34</td><td></td></tr>
+<tr><td><a href="ch026.html">Psalm 26 (כו)</a></td><td>A 0 · B 7</td><td>6 lines break differently</td></tr>
+<tr><td><a href="ch027.html">Psalm 27 (כז)</a></td><td>A 1 · B 26</td><td></td></tr>
+<tr><td><a href="ch028.html">Psalm 28 (כח)</a></td><td>A 0 · B 20</td><td></td></tr>
+<tr><td><a href="ch029.html">Psalm 29 (כט)</a></td><td>A 0 · B 21</td><td></td></tr>
+<tr><td><a href="ch030.html">Psalm 30 (ל)</a></td><td>A 0 · B 18</td><td></td></tr>
+<tr><td><a href="ch031.html">Psalm 31 (לא)</a></td><td>A 1 · B 61</td><td></td></tr>
+<tr><td><a href="ch032.html">Psalm 32 (לב)</a></td><td>A 0 · B 23</td><td></td></tr>
+<tr><td><a href="ch033.html">Psalm 33 (לג)</a></td><td>A 0 · B 37</td><td></td></tr>
+<tr><td><a href="ch034.html">Psalm 34 (לד)</a></td><td>A 0 · B 34</td><td></td></tr>
+<tr><td><a href="ch035.html">Psalm 35 (לה)</a></td><td>A 0 · B 29</td><td></td></tr>
+<tr><td><a href="ch036.html">Psalm 36 (לו)</a></td><td>A 0 · B 6</td><td>8 lines break differently</td></tr>
+<tr><td><a href="ch037.html">Psalm 37 (לז)</a></td><td>A 1 · B 58</td><td></td></tr>
+<tr><td><a href="ch038.html">Psalm 38 (לח)</a></td><td>A 0 · B 40</td><td></td></tr>
+<tr><td><a href="ch039.html">Psalm 39 (לט)</a></td><td>A 0 · B 24</td><td></td></tr>
+<tr><td><a href="ch040.html">Psalm 40 (מ)</a></td><td>A 0 · B 28</td><td></td></tr>
+<tr><td><a href="ch041.html">Psalm 41 (מא)</a></td><td>A 1 · B 13</td><td></td></tr>
+<tr><td><a href="ch042.html">Psalm 42 (מב)</a></td><td>A 0 · B 25</td><td></td></tr>
+<tr><td><a href="ch043.html">Psalm 43 (מג)</a></td><td>A 0 · B 10</td><td></td></tr>
+<tr><td><a href="ch044.html">Psalm 44 (מד)</a></td><td>A 0 · B 17</td><td>14 lines break differently</td></tr>
+<tr><td><a href="ch045.html">Psalm 45 (מה)</a></td><td>A 1 · B 16</td><td>9 lines break differently</td></tr>
+<tr><td><a href="ch046.html">Psalm 46 (מו)</a></td><td>A 0 · B 9</td><td></td></tr>
+<tr><td><a href="ch047.html">Psalm 47 (מז)</a></td><td>A 0 · B 6</td><td></td></tr>
+<tr><td><a href="ch048.html">Psalm 48 (מח)</a></td><td>A 0 · B 22</td><td></td></tr>
+<tr><td><a href="ch049.html">Psalm 49 (מט)</a></td><td>A 0 · B 24</td><td>6 lines break differently</td></tr>
+<tr><td><a href="ch050.html">Psalm 50 (נ)</a></td><td>A 0 · B 23</td><td></td></tr>
+<tr><td><a href="ch051.html">Psalm 51 (נא)</a></td><td>A 0 · B 12</td><td>8 lines break differently</td></tr>
+<tr><td><a href="ch052.html">Psalm 52 (נב)</a></td><td>A 0 · B 15</td><td></td></tr>
+<tr><td><a href="ch053.html">Psalm 53 (נג)</a></td><td>A 0 · B 8</td><td></td></tr>
+<tr><td><a href="ch054.html">Psalm 54 (נד)</a></td><td>A 0 · B 6</td><td></td></tr>
+<tr><td><a href="ch055.html">Psalm 55 (נה)</a></td><td>A 0 · B 31</td><td></td></tr>
+<tr><td><a href="ch056.html">Psalm 56 (נו)</a></td><td>A 0 · B 22</td><td></td></tr>
+<tr><td><a href="ch057.html">Psalm 57 (נז)</a></td><td>A 1 · B 20</td><td></td></tr>
+<tr><td><a href="ch058.html">Psalm 58 (נח)</a></td><td>A 0 · B 14</td><td></td></tr>
+<tr><td><a href="ch059.html">Psalm 59 (נט)</a></td><td>A 0 · B 14</td><td>11 lines break differently</td></tr>
+<tr><td><a href="ch060.html">Psalm 60 (ס)</a></td><td>A 0 · B 24</td><td></td></tr>
+<tr><td><a href="ch061.html">Psalm 61 (סא)</a></td><td>A 0 · B 25</td><td></td></tr>
 <tr><td><a href="ch062.html">Psalm 62 (סב)</a></td><td>A 0 · B 19</td><td></td></tr>
-<tr><td><a href="ch063.html">Psalm 63 (סג)</a></td><td>A 4 · B 5</td><td></td></tr>
-<tr><td><a href="ch064.html">Psalm 64 (סד)</a></td><td>A 3 · B 21</td><td></td></tr>
-<tr><td><a href="ch065.html">Psalm 65 (סה)</a></td><td>A 3 · B 19</td><td></td></tr>
-<tr><td><a href="ch066.html">Psalm 66 (סו)</a></td><td>A 4 · B 18</td><td></td></tr>
-<tr><td><a href="ch067.html">Psalm 67 (סז)</a></td><td>A 2 · B 8</td><td></td></tr>
-<tr><td><a href="ch068.html">Psalm 68 (סח)</a></td><td>A 5 · B 57</td><td></td></tr>
-<tr><td><a href="ch069.html">Psalm 69 (סט)</a></td><td>A 6 · B 55</td><td></td></tr>
-<tr><td><a href="ch070.html">Psalm 70 (ע)</a></td><td>A 3 · B 10</td><td></td></tr>
-<tr><td><a href="ch071.html">Psalm 71 (עא)</a></td><td>A 5 · B 44</td><td></td></tr>
-<tr><td><a href="ch072.html">Psalm 72 (עב)</a></td><td>A 4 · B 17</td><td></td></tr>
-<tr><td><a href="ch073.html">Psalm 73 (עג)</a></td><td>A 6 · B 59</td><td></td></tr>
-<tr><td><a href="ch074.html">Psalm 74 (עד)</a></td><td>A 10 · B 22</td><td></td></tr>
-<tr><td><a href="ch075.html">Psalm 75 (עה)</a></td><td>A 2 · B 20</td><td></td></tr>
-<tr><td><a href="ch076.html">Psalm 76 (עו)</a></td><td>A 0 · B 30</td><td></td></tr>
-<tr><td><a href="ch077.html">Psalm 77 (עז)</a></td><td>A 0 · B 29</td><td></td></tr>
-<tr><td><a href="ch078.html">Psalm 78 (עח)</a></td><td>A 14 · B 113</td><td></td></tr>
-<tr><td><a href="ch079.html">Psalm 79 (עט)</a></td><td>A 3 · B 10</td><td>10 lines break differently</td></tr>
-<tr><td><a href="ch080.html">Psalm 80 (פ)</a></td><td>A 2 · B 28</td><td></td></tr>
-<tr><td><a href="ch081.html">Psalm 81 (פא)</a></td><td>A 4 · B 16</td><td></td></tr>
-<tr><td><a href="ch082.html">Psalm 82 (פב)</a></td><td>A 2 · B 10</td><td></td></tr>
-<tr><td><a href="ch083.html">Psalm 83 (פג)</a></td><td>A 5 · B 19</td><td></td></tr>
-<tr><td><a href="ch084.html">Psalm 84 (פד)</a></td><td>A 1 · B 22</td><td></td></tr>
-<tr><td><a href="ch085.html">Psalm 85 (פה)</a></td><td>A 3 · B 12</td><td></td></tr>
-<tr><td><a href="ch086.html">Psalm 86 (פו)</a></td><td>A 6 · B 18</td><td></td></tr>
+<tr><td><a href="ch063.html">Psalm 63 (סג)</a></td><td>A 0 · B 5</td><td></td></tr>
+<tr><td><a href="ch064.html">Psalm 64 (סד)</a></td><td>A 0 · B 17</td><td></td></tr>
+<tr><td><a href="ch065.html">Psalm 65 (סה)</a></td><td>A 0 · B 18</td><td></td></tr>
+<tr><td><a href="ch066.html">Psalm 66 (סו)</a></td><td>A 0 · B 18</td><td></td></tr>
+<tr><td><a href="ch067.html">Psalm 67 (סז)</a></td><td>A 0 · B 8</td><td></td></tr>
+<tr><td><a href="ch068.html">Psalm 68 (סח)</a></td><td>A 0 · B 55</td><td></td></tr>
+<tr><td><a href="ch069.html">Psalm 69 (סט)</a></td><td>A 0 · B 55</td><td></td></tr>
+<tr><td><a href="ch070.html">Psalm 70 (ע)</a></td><td>A 1 · B 10</td><td></td></tr>
+<tr><td><a href="ch071.html">Psalm 71 (עא)</a></td><td>A 0 · B 40</td><td></td></tr>
+<tr><td><a href="ch072.html">Psalm 72 (עב)</a></td><td>A 0 · B 17</td><td></td></tr>
+<tr><td><a href="ch073.html">Psalm 73 (עג)</a></td><td>A 1 · B 54</td><td></td></tr>
+<tr><td><a href="ch074.html">Psalm 74 (עד)</a></td><td>A 0 · B 22</td><td></td></tr>
+<tr><td><a href="ch075.html">Psalm 75 (עה)</a></td><td>A 0 · B 20</td><td></td></tr>
+<tr><td><a href="ch076.html">Psalm 76 (עו)</a></td><td>A 0 · B 29</td><td></td></tr>
+<tr><td><a href="ch077.html">Psalm 77 (עז)</a></td><td>A 0 · B 28</td><td></td></tr>
+<tr><td><a href="ch078.html">Psalm 78 (עח)</a></td><td>A 0 · B 104</td><td></td></tr>
+<tr><td><a href="ch079.html">Psalm 79 (עט)</a></td><td>A 1 · B 9</td><td>10 lines break differently</td></tr>
+<tr><td><a href="ch080.html">Psalm 80 (פ)</a></td><td>A 0 · B 28</td><td></td></tr>
+<tr><td><a href="ch081.html">Psalm 81 (פא)</a></td><td>A 0 · B 13</td><td></td></tr>
+<tr><td><a href="ch082.html">Psalm 82 (פב)</a></td><td>A 0 · B 10</td><td></td></tr>
+<tr><td><a href="ch083.html">Psalm 83 (פג)</a></td><td>A 0 · B 16</td><td></td></tr>
+<tr><td><a href="ch084.html">Psalm 84 (פד)</a></td><td>A 0 · B 19</td><td></td></tr>
+<tr><td><a href="ch085.html">Psalm 85 (פה)</a></td><td>A 0 · B 12</td><td></td></tr>
+<tr><td><a href="ch086.html">Psalm 86 (פו)</a></td><td>A 0 · B 17</td><td></td></tr>
 <tr><td><a href="ch087.html">Psalm 87 (פז)</a></td><td>A 0 · B 9</td><td></td></tr>
-<tr><td><a href="ch088.html">Psalm 88 (פח)</a></td><td>A 4 · B 34</td><td></td></tr>
-<tr><td><a href="ch089.html">Psalm 89 (פט)</a></td><td>A 6 · B 77</td><td></td></tr>
-<tr><td><a href="ch090.html">Psalm 90 (צ)</a></td><td>A 4 · B 30</td><td></td></tr>
-<tr><td><a href="ch091.html">Psalm 91 (צא)</a></td><td>A 1 · B 26</td><td></td></tr>
-<tr><td><a href="ch092.html">Psalm 92 (צב)</a></td><td>A 9 · B 10</td><td></td></tr>
-<tr><td><a href="ch093.html">Psalm 93 (צג)</a></td><td>A 0 · B 8</td><td></td></tr>
-<tr><td><a href="ch094.html">Psalm 94 (צד)</a></td><td>A 2 · B 34</td><td></td></tr>
-<tr><td><a href="ch095.html">Psalm 95 (צה)</a></td><td>A 3 · B 13</td><td></td></tr>
-<tr><td><a href="ch096.html">Psalm 96 (צו)</a></td><td>A 7 · B 14</td><td></td></tr>
-<tr><td><a href="ch097.html">Psalm 97 (צז)</a></td><td>A 4 · B 18</td><td></td></tr>
-<tr><td><a href="ch098.html">Psalm 98 (צח)</a></td><td>A 4 · B 12</td><td></td></tr>
-<tr><td><a href="ch099.html">Psalm 99 (צט)</a></td><td>A 1 · B 23</td><td></td></tr>
-<tr><td><a href="ch100.html">Psalm 100 (ק)</a></td><td>A 1 · B 7</td><td></td></tr>
+<tr><td><a href="ch088.html">Psalm 88 (פח)</a></td><td>A 0 · B 34</td><td></td></tr>
+<tr><td><a href="ch089.html">Psalm 89 (פט)</a></td><td>A 0 · B 77</td><td></td></tr>
+<tr><td><a href="ch090.html">Psalm 90 (צ)</a></td><td>A 1 · B 30</td><td></td></tr>
+<tr><td><a href="ch091.html">Psalm 91 (צא)</a></td><td>A 0 · B 26</td><td></td></tr>
+<tr><td><a href="ch092.html">Psalm 92 (צב)</a></td><td>A 0 · B 10</td><td></td></tr>
+<tr><td><a href="ch093.html">Psalm 93 (צג)</a></td><td>A 0 · B 7</td><td></td></tr>
+<tr><td><a href="ch094.html">Psalm 94 (צד)</a></td><td>A 0 · B 30</td><td></td></tr>
+<tr><td><a href="ch095.html">Psalm 95 (צה)</a></td><td>A 0 · B 13</td><td></td></tr>
+<tr><td><a href="ch096.html">Psalm 96 (צו)</a></td><td>A 0 · B 14</td><td></td></tr>
+<tr><td><a href="ch097.html">Psalm 97 (צז)</a></td><td>A 1 · B 16</td><td></td></tr>
+<tr><td><a href="ch098.html">Psalm 98 (צח)</a></td><td>A 0 · B 7</td><td></td></tr>
+<tr><td><a href="ch099.html">Psalm 99 (צט)</a></td><td>A 0 · B 22</td><td></td></tr>
+<tr><td><a href="ch100.html">Psalm 100 (ק)</a></td><td>A 0 · B 6</td><td></td></tr>
 <tr><td><a href="ch101.html">Psalm 101 (קא)</a></td><td>A 0 · B 5</td><td></td></tr>
-<tr><td><a href="ch102.html">Psalm 102 (קב)</a></td><td>A 1 · B 37</td><td></td></tr>
-<tr><td><a href="ch103.html">Psalm 103 (קג)</a></td><td>A 4 · B 50</td><td></td></tr>
-<tr><td><a href="ch104.html">Psalm 104 (קד)</a></td><td>A 10 · B 35</td><td></td></tr>
-<tr><td><a href="ch105.html">Psalm 105 (קה)</a></td><td>A 4 · B 18</td><td>17 lines break differently</td></tr>
-<tr><td><a href="ch106.html">Psalm 106 (קו)</a></td><td>A 12 · B 65</td><td></td></tr>
-<tr><td><a href="ch107.html">Psalm 107 (קז)</a></td><td>A 7 · B 50</td><td></td></tr>
-<tr><td><a href="ch108.html">Psalm 108 (קח)</a></td><td>A 1 · B 21</td><td></td></tr>
-<tr><td><a href="ch109.html">Psalm 109 (קט)</a></td><td>A 12 · B 34</td><td></td></tr>
-<tr><td><a href="ch110.html">Psalm 110 (קי)</a></td><td>A 2 · B 7</td><td>2 lines break differently</td></tr>
-<tr><td><a href="ch111.html">Psalm 111 (קיא)</a></td><td>A 1 · B 16</td><td></td></tr>
-<tr><td><a href="ch112.html">Psalm 112 (קיב)</a></td><td>A 3 · B 11</td><td></td></tr>
-<tr><td><a href="ch113.html">Psalm 113 (קיג)</a></td><td>A 1 · B 12</td><td></td></tr>
-<tr><td><a href="ch114.html">Psalm 114 (קיד)</a></td><td>A 2 · B 8</td><td></td></tr>
-<tr><td><a href="ch115.html">Psalm 115 (קטו)</a></td><td>A 4 · B 22</td><td></td></tr>
-<tr><td><a href="ch116.html">Psalm 116 (קטז)</a></td><td>A 3 · B 22</td><td></td></tr>
+<tr><td><a href="ch102.html">Psalm 102 (קב)</a></td><td>A 0 · B 36</td><td></td></tr>
+<tr><td><a href="ch103.html">Psalm 103 (קג)</a></td><td>A 0 · B 49</td><td></td></tr>
+<tr><td><a href="ch104.html">Psalm 104 (קד)</a></td><td>A 0 · B 33</td><td></td></tr>
+<tr><td><a href="ch105.html">Psalm 105 (קה)</a></td><td>A 0 · B 18</td><td>17 lines break differently</td></tr>
+<tr><td><a href="ch106.html">Psalm 106 (קו)</a></td><td>A 1 · B 62</td><td></td></tr>
+<tr><td><a href="ch107.html">Psalm 107 (קז)</a></td><td>A 0 · B 48</td><td></td></tr>
+<tr><td><a href="ch108.html">Psalm 108 (קח)</a></td><td>A 0 · B 21</td><td></td></tr>
+<tr><td><a href="ch109.html">Psalm 109 (קט)</a></td><td>A 0 · B 34</td><td></td></tr>
+<tr><td><a href="ch110.html">Psalm 110 (קי)</a></td><td>A 0 · B 7</td><td>2 lines break differently</td></tr>
+<tr><td><a href="ch111.html">Psalm 111 (קיא)</a></td><td>A 0 · B 15</td><td></td></tr>
+<tr><td><a href="ch112.html">Psalm 112 (קיב)</a></td><td>A 0 · B 11</td><td></td></tr>
+<tr><td><a href="ch113.html">Psalm 113 (קיג)</a></td><td>A 0 · B 12</td><td></td></tr>
+<tr><td><a href="ch114.html">Psalm 114 (קיד)</a></td><td>A 0 · B 8</td><td></td></tr>
+<tr><td><a href="ch115.html">Psalm 115 (קטו)</a></td><td>A 0 · B 20</td><td></td></tr>
+<tr><td><a href="ch116.html">Psalm 116 (קטז)</a></td><td>A 0 · B 21</td><td></td></tr>
 <tr><td><a href="ch117.html">Psalm 117 (קיז)</a></td><td>A 0 · B 5</td><td></td></tr>
-<tr><td><a href="ch118.html">Psalm 118 (קיח)</a></td><td>A 5 · B 23</td><td></td></tr>
-<tr><td><a href="ch119a.html">Psalm 119 a (קיט)</a></td><td>A 15 · B 147</td><td></td></tr>
-<tr><td><a href="ch119b.html">Psalm 119 b (קיט)</a></td><td>A 21 · B 120</td><td></td></tr>
-<tr><td><a href="ch120.html">Psalm 120 (קכ)</a></td><td>A 1 · B 7</td><td></td></tr>
+<tr><td><a href="ch118.html">Psalm 118 (קיח)</a></td><td>A 0 · B 22</td><td></td></tr>
+<tr><td><a href="ch119a.html">Psalm 119 a (קיט)</a></td><td>A 0 · B 144</td><td></td></tr>
+<tr><td><a href="ch119b.html">Psalm 119 b (קיט)</a></td><td>A 0 · B 118</td><td></td></tr>
+<tr><td><a href="ch120.html">Psalm 120 (קכ)</a></td><td>A 0 · B 7</td><td></td></tr>
 <tr><td><a href="ch121.html">Psalm 121 (קכא)</a></td><td>A 0 · B 2</td><td>7 lines break differently</td></tr>
-<tr><td><a href="ch122.html">Psalm 122 (קכב)</a></td><td>A 0 · B 24</td><td></td></tr>
+<tr><td><a href="ch122.html">Psalm 122 (קכב)</a></td><td>A 0 · B 22</td><td></td></tr>
 <tr><td><a href="ch123.html">Psalm 123 (קכג)</a></td><td>A 0 · B 7</td><td></td></tr>
-<tr><td><a href="ch124.html">Psalm 124 (קכד)</a></td><td>A 1 · B 14</td><td></td></tr>
-<tr><td><a href="ch125.html">Psalm 125 (קכה)</a></td><td>A 0 · B 21</td><td></td></tr>
-<tr><td><a href="ch126.html">Psalm 126 (קכו)</a></td><td>A 2 · B 9</td><td></td></tr>
-<tr><td><a href="ch127.html">Psalm 127 (קכז)</a></td><td>A 1 · B 12</td><td></td></tr>
-<tr><td><a href="ch128.html">Psalm 128 (קכח)</a></td><td>A 3 · B 5</td><td></td></tr>
-<tr><td><a href="ch129.html">Psalm 129 (קכט)</a></td><td>A 2 · B 16</td><td></td></tr>
-<tr><td><a href="ch130.html">Psalm 130 (קל)</a></td><td>A 0 · B 7</td><td></td></tr>
+<tr><td><a href="ch124.html">Psalm 124 (קכד)</a></td><td>A 0 · B 14</td><td></td></tr>
+<tr><td><a href="ch125.html">Psalm 125 (קכה)</a></td><td>A 0 · B 20</td><td></td></tr>
+<tr><td><a href="ch126.html">Psalm 126 (קכו)</a></td><td>A 0 · B 8</td><td></td></tr>
+<tr><td><a href="ch127.html">Psalm 127 (קכז)</a></td><td>A 0 · B 12</td><td></td></tr>
+<tr><td><a href="ch128.html">Psalm 128 (קכח)</a></td><td>A 0 · B 4</td><td></td></tr>
+<tr><td><a href="ch129.html">Psalm 129 (קכט)</a></td><td>A 1 · B 15</td><td></td></tr>
+<tr><td><a href="ch130.html">Psalm 130 (קל)</a></td><td>A 0 · B 6</td><td></td></tr>
 <tr><td><a href="ch131.html">Psalm 131 (קלא)</a></td><td>A 0 · B 6</td><td></td></tr>
-<tr><td><a href="ch132.html">Psalm 132 (קלב)</a></td><td>A 1 · B 15</td><td></td></tr>
-<tr><td><a href="ch133.html">Psalm 133 (קלג)</a></td><td>A 1 · B 4</td><td></td></tr>
+<tr><td><a href="ch132.html">Psalm 132 (קלב)</a></td><td>A 0 · B 15</td><td></td></tr>
+<tr><td><a href="ch133.html">Psalm 133 (קלג)</a></td><td>A 0 · B 3</td><td></td></tr>
 <tr><td><a href="ch134.html">Psalm 134 (קלד)</a></td><td>A 0 · B 5</td><td></td></tr>
-<tr><td><a href="ch135.html">Psalm 135 (קלה)</a></td><td>A 4 · B 37</td><td></td></tr>
-<tr><td><a href="ch136.html">Psalm 136 (קלו)</a></td><td>A 2 · B 16</td><td></td></tr>
+<tr><td><a href="ch135.html">Psalm 135 (קלה)</a></td><td>A 1 · B 36</td><td></td></tr>
+<tr><td><a href="ch136.html">Psalm 136 (קלו)</a></td><td>A 0 · B 16</td><td></td></tr>
 <tr><td><a href="ch137.html">Psalm 137 (קלז)</a></td><td>A 1 · B 11</td><td></td></tr>
-<tr><td><a href="ch138.html">Psalm 138 (קלח)</a></td><td>A 1 · B 10</td><td></td></tr>
-<tr><td><a href="ch139.html">Psalm 139 (קלט)</a></td><td>A 4 · B 35</td><td></td></tr>
-<tr><td><a href="ch140.html">Psalm 140 (קמ)</a></td><td>A 3 · B 14</td><td></td></tr>
-<tr><td><a href="ch141.html">Psalm 141 (קמא)</a></td><td>A 1 · B 12</td><td>3 lines break differently</td></tr>
-<tr><td><a href="ch142.html">Psalm 142 (קמב)</a></td><td>A 2 · B 14</td><td></td></tr>
-<tr><td><a href="ch143.html">Psalm 143 (קמג)</a></td><td>A 3 · B 19</td><td></td></tr>
-<tr><td><a href="ch144.html">Psalm 144 (קמד)</a></td><td>A 2 · B 18</td><td></td></tr>
-<tr><td><a href="ch145.html">Psalm 145 (קמה)</a></td><td>A 2 · B 34</td><td></td></tr>
-<tr><td><a href="ch146.html">Psalm 146 (קמו)</a></td><td>A 1 · B 23</td><td></td></tr>
-<tr><td><a href="ch147.html">Psalm 147 (קמז)</a></td><td>A 2 · B 32</td><td></td></tr>
-<tr><td><a href="ch148.html">Psalm 148 (קמח)</a></td><td>A 1 · B 30</td><td></td></tr>
-<tr><td><a href="ch149.html">Psalm 149 (קמט)</a></td><td>A 1 · B 16</td><td></td></tr>
-<tr><td><a href="ch150.html">Psalm 150 (קנ)</a></td><td>A 2 · B 14</td><td></td></tr>
-</table><h2>The app&#x27;s prayers before and after Tehillim against our pages 6 and 180-181 (Dec 15, §237)</h2>
-<p>Read by eye (Claude) from the app&#x27;s pictures (in/apk_oyy/supplementary/before_tehillim.png, after_tehillim.png: a different, modern</p>
-<p>typeface and line breaks, only partly pointed). Our text: export/blessings.tsv. Only differences in WORDS and SPELLING are listed;</p>
-<p>the app&#x27;s missing or partial pointing throughout is not listed word by word. The app&#x27;s pictures are small: each item is to be confirmed</p>
-<p>by looking before it is used.</p>
-<p>The other app pages (kyt01-22, kaddish, kel male rachamim, birkat bet kevarot, good health yehi ratzon 1-3) are not in our book; not compared.</p>
-<h3>Before Tehillim (our page 6)</h3>
-<p>1. Title: ours &quot;יהי רצון קודם תהלים בחול&quot;; the app has no title.</p>
-<p>2. The Name: ours יְיָ; the app &quot;יי&quot; (unpointed) in the prayer; in the three verses the app has the full Name יְהֹוָה (לַיהֹוָה, יְהֹוָה) where ours has לַיָי, יְיָ.</p>
-<p>3. Spellings: ours כְּאִלּוּ, app כאילו; ours וְיַעֲמָד, app ויעמוד; ours קוֹדֶם, app קֹדֶם (no vav); ours דּוֹדָהּ (mappiq), app דודה.</p>
-<p>4. Ours ends sentences with a period (וְחַטֹּאתֵינוּ. / תָמוּת. / שִׁחַתְנוּ. / אֲרַחֵם. / הַבָּא.); the app has none.</p>
-<p>5. The app adds a paragraph ours does not have, between the prayer and the verses: &quot;הֲרֵינִי מְזַמֵּן אֶת פִּי לְהוֹדוֹת וּלְהַלֵּל וּלְשַׁבֵּחַ אֶת בּוֹרְאִי</p>
-<p>   לְשֵׁם יִחוּד קוּדְשָׁא בְּרִיךְ הוּא וּשְׁכִינְתֵּיהּ בִּדְחִילוּ וּרְחִימוּ עַל יְדֵי הַהוּא טָמִיר וְנֶעְלָם בְּיִחוּדָא שְׁלִים בְּשֵׁם כָּל יִשְׂרָאֵל&quot;.</p>
-<p>6. The verses: ours עַל כָּל אֱלֹהִים; the app עַל־כָּל־אֱלֹהִים (maqafs), with accents (ours has a few).</p>
-<h3>After Tehillim (our pages 180-181, the weekday version)</h3>
-<p>1. Ours has the instruction &quot;יהי רצון שיאמר אחר כל ספר שבתהלים:&quot;; the app has none, and instead adds the choice for one who says the whole book:</p>
-<p>   after the five book names &quot;אם אמר כל ספר תהלים: חֲמִשָּׁה סְפָרִים שֶׁבַּתְּהִלִּים&quot;, and after the five books of the Torah</p>
-<p>   &quot;אם אמר כל ספר תהלים: שֶׁהֵם כְּנֶגֶד חֲמִשָּׁה חוּמְשֵׁי תוֹרָה&quot;. Ours has neither.</p>
-<p>2. **Ours &quot;שֶׁתְּכַפֶּר* לָנוּ עַל כָּל חַטֹּאתֵינוּ וְתִמְחָל לָנוּ עַל כָּל עֲוֹנוֹתֵינוּ וְתִסְלַח לָנוּ עַל כָּל פְּשָׁעֵינוּ&quot;; the app leaves out</p>
-<p>   &quot;וְתִמְחָל לָנוּ עַל כָּל עֲוֹנוֹתֵינוּ&quot;**, and has no footnote star or footnote.</p>
-<p>3. <b>Ours &quot;וְעֻבָּרוֹת שֶׁל עַמְּךָ בֵּית יִשְׂרָאֵל תַּצִּילֵן שֶׁלֹּא תַפֵּלְנָה&quot;; the app &quot;... תַּצִּילֵן מִכָּל רָע שֶׁלֹּא תַפֵּלְנָה&quot;</b> (adds מִכָּל רָע).</p>
-<p>4. <b>Ours &quot;וְתַטֶּה לֵב הַמַּלְכוּת עָלֵינוּ לְטוֹבָה&quot;; the app &quot;וְתַטֶּה לֵב הַמַּלְכוּת וְשָׂרָיו וְיוֹעֲצָיו עָלֵינוּ לְטוֹבָה&quot;</b> (adds וְשָׂרָיו וְיוֹעֲצָיו).</p>
-<p>5. Ours &quot;וְאֶל הַמֵּינִיקוֹת&quot;; the app &quot;וְאַל&quot;(?) (small; to confirm).</p>
-<p>6. The Name in the thirteen attributes and at the end: ours יְיָ יְיָ ... בָּרוּךְ יְיָ; the app יְהֹוָה יְהֹוָה ... בָּרוּךְ יְהֹוָה.</p>
-<p>7. Maqafs the app adds: וְרַב־חֶסֶד, עַל־דְּבַר כְּבוֹד־שְׁמֶךָ, עַל־חַטֹּאתֵינוּ; and a paseq in &quot;אָמֵן | וְאָמֵן&quot;.</p>
-<p>8. Ours ends sentences with a period (לְשָׁלוֹם. / וּלְיִרְאָתֶךָ. ...); the app has none.</p>
-<p>9. The Shabbat and Yom Tov version (our page 181 on) is not in the app&#x27;s picture.</p></body></html>
+<tr><td><a href="ch138.html">Psalm 138 (קלח)</a></td><td>A 0 · B 10</td><td></td></tr>
+<tr><td><a href="ch139.html">Psalm 139 (קלט)</a></td><td>A 0 · B 33</td><td></td></tr>
+<tr><td><a href="ch140.html">Psalm 140 (קמ)</a></td><td>A 0 · B 13</td><td></td></tr>
+<tr><td><a href="ch141.html">Psalm 141 (קמא)</a></td><td>A 0 · B 12</td><td>3 lines break differently</td></tr>
+<tr><td><a href="ch142.html">Psalm 142 (קמב)</a></td><td>A 0 · B 12</td><td></td></tr>
+<tr><td><a href="ch143.html">Psalm 143 (קמג)</a></td><td>A 0 · B 19</td><td></td></tr>
+<tr><td><a href="ch144.html">Psalm 144 (קמד)</a></td><td>A 0 · B 17</td><td></td></tr>
+<tr><td><a href="ch145.html">Psalm 145 (קמה)</a></td><td>A 0 · B 33</td><td></td></tr>
+<tr><td><a href="ch146.html">Psalm 146 (קמו)</a></td><td>A 0 · B 22</td><td></td></tr>
+<tr><td><a href="ch147.html">Psalm 147 (קמז)</a></td><td>A 0 · B 30</td><td></td></tr>
+<tr><td><a href="ch148.html">Psalm 148 (קמח)</a></td><td>A 0 · B 28</td><td></td></tr>
+<tr><td><a href="ch149.html">Psalm 149 (קמט)</a></td><td>A 0 · B 16</td><td></td></tr>
+<tr><td><a href="ch150.html">Psalm 150 (קנ)</a></td><td>A 0 · B 14</td><td></td></tr>
+</table><script src="ans.js"></script></body></html>
