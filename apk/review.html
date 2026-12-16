@@ -42,7 +42,13 @@ $('list').innerHTML=L.slice(off,off+N).map(x=>{const a=A[x.id]||{};if($('view').
 ${x.list.length||x.chg.length?'<details><summary class="s">Notes already there</summary><div class="s">'+x.list.concat(x.chg).map(E).join('<br>')+'</div></details>':''}
 <div><label><input type="checkbox" value="same" ${a.v=='same'?'checked':''}>App same</label><label><input type="checkbox" value="different" ${a.v=='different'?'checked':''}>App different</label><label><input type="checkbox" value="chg" ${a.c?'checked':''}>I'd change</label><label><input type="checkbox" value="exp" ${(a.x!=null?a.x:x.exp)?'checked':''}>Ask an expert</label></div><textarea rows="1" placeholder="Note">${E(a.n||'')}</textarea></div>`}).join('');
 const y=L.filter(x=>x.chg.length).length;$('sum').textContent=`Showing ${L.length}: ${y} on the would-change list, ${L.length-y} not`;$('pg').textContent=L.length?`${off+1}–${Math.min(L.length,off+N)} of ${L.length}`:'Nothing left here';count()}
-function count(){const d=D.filter(DN).length;$('cnt').textContent=`Done ${d} of ${D.length}`;$('view').options[[...$('view').options].findIndex(o=>o.value=='done')].text=`Done (${d})`;const sg=D.filter(x=>x.sug&&!DN(x)).length;[...$('view').options].find(o=>o.value=='sug').text=`Suggested: would you change these? (${sg})`;[...$('view').options].find(o=>o.value=='again').text=`Look again (${D.filter(x=>x.rq).length})`}
+const inCat=(x,o)=>(o.w=='again'?!!x.rq:o.w=='sug'?!!x.sug:o.w=='new'?NW(x):o.w=='rest'?!NW(x):true)&&(!(o.w=='new'||o.w=='rest')||!$('hide').checked||x.g!='A')&&(!o.c||(o.c=='y')==!!x.chg.length)&&(!o.n||x.new==o.n)&&(!o.k||x.kind==o.k)&&(!o.l||(o.l=='on'?'AB'.includes(x.g):o.l=='off'?'CD'.includes(x.g):x.g==o.l));
+function count(){const d=D.filter(DN).length;$('cnt').textContent=`Done ${d} of ${D.length}`;
+ const cur={w:$('view').value,n:$('fn').value,l:$('fl').value,k:$('fk').value,c:$('fc').value};if(cur.w=='done')cur.w='';
+ const lab=(sel,key)=>[...$(sel).options].forEach(o=>{if(o.dataset.l==null)o.dataset.l=o.text.replace(/ \(\d+\)$/,'');
+  if(sel=='view'&&o.value=='done'){o.text=`Done (${d})`;return}
+  const q=Object.assign({},cur,{[key]:o.value}),L=D.filter(x=>inCat(x,q)),dn=L.filter(DN).length;o.text=`${o.dataset.l}  ${dn}/${L.length}`});
+ lab('view','w');lab('fn','n');lab('fl','l');lab('fk','k');lab('fc','c')}
 $('list').addEventListener('input',e=>{const c=e.target.closest('.card');if(!c)return;if($('view').value!='done')SEEN.add(c.dataset.id);const a=A[c.dataset.id]||={},t=e.target;
 if(t.tagName=='TEXTAREA')a.n=t.value;else if(t.value=='chg')a.c=t.checked;else if(t.value=='exp')a.x=t.checked;else{a.v=t.checked?t.value:'';c.querySelectorAll('[value=same],[value=different]').forEach(b=>{if(b!=t)b.checked=false})}
 try{localStorage.setItem(K,JSON.stringify(A))}catch(x){say('save '+x)}count()});
