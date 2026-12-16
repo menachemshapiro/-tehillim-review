@@ -6,7 +6,7 @@
 label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px;font-size:15px}input[type=checkbox]{width:24px;height:24px}
 textarea,select{width:100%;box-sizing:border-box;font-size:16px;margin-top:6px;min-height:44px}.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}button{min-height:44px;padding:0 14px;font-size:16px}
 #out,#dbg{display:none}#out{height:160px}#dbg{white-space:pre-wrap;font-size:11px}</style></head><body>
-<h1>OYY app: each difference</h1><p class="s">Same = the app really has what ours has. Different = it really differs. Pinch to zoom. Nothing here is added to your list. Answers are kept in this browser: press Copy answers and paste them in the chat.</p>
+<h1>OYY app: each difference</h1><p class="s">App same = the app really has what our print has. App different = it really differs from our print. Pinch to zoom. Nothing here is added to your list. Answers are kept in this browser: press Copy answers and paste them in the chat.</p>
 <style>h1{font-size:19px;margin:4px 0}summary.f{min-height:44px;line-height:44px;font-size:16px}</style><select id="view"><option value="new">The new finds</option><option value="rest">All the other differences</option><option value="">Everything</option></select>
 <details><summary class="f">Filters</summary>
 <label><input type="checkbox" id="hide" checked>Hide ones already on the old-new list with the same change</label>
@@ -33,7 +33,7 @@ $('list').innerHTML=L.slice(page*N,page*N+N).map(x=>{const a=A[x.id]||{};return 
 <div class="p">${NW(x)?fig(x,'p','our print')+fig(x,'n','new edition')+fig(x,'a','app'):fig(x,'p','our print')+fig(x,'a','app')}</div>
 <span class="t ${x.new}">${NEW[x.new]}</span><span class="t">${'AB'.includes(x.g)?'On your list':x.g=='rule'?'One-dot rule':x.g=='P'?'Listed: other letter':'Not on your list'}</span>${x.chg.length?'<span class="t">You would change this</span>':''}${std(x)?'<span class="t">Our print against the 3 standard texts</span>':''}
 ${x.list.length||x.chg.length?'<details><summary class="s">Notes already there</summary><div class="s">'+x.list.concat(x.chg).map(E).join('<br>')+'</div></details>':''}
-<div><label><input type="checkbox" value="same" ${a.v=='same'?'checked':''}>Same</label><label><input type="checkbox" value="different" ${a.v=='different'?'checked':''}>Different</label><label><input type="checkbox" value="chg" ${a.c?'checked':''}>I'd change</label></div><textarea rows="1" placeholder="Note">${E(a.n||'')}</textarea></div>`}).join('');
+<div><label><input type="checkbox" value="same" ${a.v=='same'?'checked':''}>App same</label><label><input type="checkbox" value="different" ${a.v=='different'?'checked':''}>App different</label><label><input type="checkbox" value="chg" ${a.c?'checked':''}>I'd change</label></div><textarea rows="1" placeholder="Note">${E(a.n||'')}</textarea></div>`}).join('');
 const y=L.filter(x=>x.chg.length).length;$('sum').textContent=`Showing ${L.length}: ${y} already on your would-change list, ${L.length-y} not`;$('pg').textContent=`page ${page+1} of ${P}`;count()}
 function count(){$('cnt').textContent=D.filter(x=>has(A[x.id])).length+' of '+D.length+' answered'}
 $('list').addEventListener('input',e=>{const c=e.target.closest('.card');if(!c)return;const a=A[c.dataset.id]||={},t=e.target;
