@@ -36,8 +36,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:14px} .lb{font-size:14px;color:var(--soft);font-weight:400} .ph{min-height:74px;display:flex;align-items:center} .ph img{width:calc(var(--k)*var(--u));max-width:100%;height:auto}
 .card ol.od{columns:2;margin:8px 0 0;font-size:16px}
 .seg{display:flex} .seg button{border-radius:0} .seg button:first-child{border-start-start-radius:8px;border-end-start-radius:8px} .seg button:last-child{border-start-end-radius:8px;border-end-end-radius:8px;border-inline-start:0} .seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-#ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:0 0 12px} .gh{font-size:18px;margin:22px 0 6px}
-.r.grp{background:var(--wash);cursor:pointer} .grp .v b{display:block;font-size:20px;color:var(--ink)} .grp .im img{mix-blend-mode:multiply} .refs{display:block;font-size:15px;color:var(--soft);margin:4px 0 6px} .refs>span>span{white-space:nowrap} .grp button{min-height:44px;font-size:15px} .mem{border-inline-start:4px solid var(--ink);margin:0 0 14px}
+#ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:0 0 12px}
+.sx{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;overflow:clip} .sx>button{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;width:100%;min-height:52px;border:0;border-radius:0;text-align:start;background:var(--wash)} .sx>button b{font-size:19px} .sx>button>span{color:var(--soft);font-size:15px} .sx>button::before{content:'◂';color:var(--soft)} html[lang=en] .sx>button::before{content:'▸'} html .sx>button[aria-expanded=true]::before{content:'▾'!important} .sx>.in{border-top:1px solid var(--line)}
+.r.grp{cursor:pointer} .grp .v b{display:block;font-size:20px;color:var(--ink)} .refs{display:block;font-size:15px;color:var(--soft);margin:4px 0 6px} .refs>span>span{white-space:nowrap} .grp button{min-height:44px;font-size:15px} .mem{border-inline-start:4px solid var(--ink);margin:0 0 14px}
 html[lang=he] .en,html[lang=en] .he{display:none!important}
 #top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px} #lang{flex:none;display:flex} #lang button{border-radius:0;padding:0 14px} #lang button:first-child{border-start-start-radius:8px;border-end-start-radius:8px} #lang button:last-child{border-start-end-radius:8px;border-end-end-radius:8px;border-inline-start:0}
 #lang button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -77,23 +78,30 @@ GR.forEach(a=>{const refs=f=>{const c=new Map();a.forEach(e=>c.set(f(e),(c.get(f
  g.querySelector('.t').insertAdjacentHTML('beforeend',`<span class="refs">${two(refs(h),refs(l))}<br>${two('בתמונה: '+h(e),'Pictured: '+l(e))}</span><button aria-expanded="false"></button>`);
  const b=g.querySelector('button'),set=v=>{q.hidden=!v;b.setAttribute('aria-expanded',v);b.innerHTML=v?two('▾ לסגור','▾ Close'):two(`◂ להראות את כל ${a.length} המקומות`,`▸ Show all ${a.length} places`)};set(false);
  q.className='mem';g.onclick=()=>{if(!String(getSelection()))set(q.hidden)};a.g=g;a.q=q;a.forEach(e=>e.g=a)});
-const H1=E('h3'),H2=E('h3');H1.className=H2.className='gh';H1.innerHTML=two('אותו שינוי באותה מילה, בכמה מקומות','The same change in the same word, in several places');H2.innerHTML=two('שינויים שבמקום אחד','Changes found in one place');
-function arrange(){const b=$('sec'),f=document.createDocumentFragment();if(grouped){f.append(H1);GR.forEach(a=>{a.forEach(e=>a.q.append(e.el));f.append(a.g,a.q)});f.append(H2)}
- for(let p=1;p<=150;p++){const c=S['b'+p];if(c){f.append(c.el);c.es.forEach(e=>{if(!grouped||!e.g)f.append(e.el)})}}f.append(S.none);b.replaceChildren(f);
+// one section for each sign; in it one row for each word, and a word with several places opens to all of them
+const SX=(()=>{const m=new Map();S.forEach(e=>{const x=e.x[0],k=x.s[0]||x.t.split(' – ')[0].split(' על ')[0];if(!m.has(k))m.set(k,[]);m.get(k).push(e)});return [...m].map(([k,es])=>({k,es})).sort((a,b)=>b.es.length-a.es.length)})();
+SX.forEach(c=>{const b=E('button'),q=E('div');c.el=E('section');c.el.className='sx';c.b=b;c.q=q;q.className='in';c.el.append(b,q);
+ c.set=v=>{q.hidden=!v;b.setAttribute('aria-expanded',v)};c.set(false);b.onclick=()=>c.set(q.hidden)});
+function arrange(){const b=$('sec'),f=document.createDocumentFragment();
+ if(grouped)SX.forEach(c=>{GR.forEach(a=>{if(c.es.includes(a[0])){a.forEach(e=>a.q.append(e.el));c.q.append(a.g,a.q)}});c.es.forEach(e=>{if(!e.g)c.q.append(e.el)});f.append(c.el)});
+ else for(let p=1;p<=150;p++){const c=S['b'+p];if(c){f.append(c.el);c.es.forEach(e=>f.append(e.el))}}
+ f.append(S.none);b.replaceChildren(f);
  document.querySelectorAll('#grp button').forEach(x=>x.setAttribute('aria-pressed',!!x.dataset.g==grouped))}
 arrange();$('grp').onclick=e=>{const b=e.target.closest('button');if(b){grouped=!!b.dataset.g;arrange();go()}};
 const hit=x=>(!on.size||x.k.some(k=>on.has(k)))&&(!$('sg').value||x.s.includes($('sg').value))&&(!$('sd').value||x.d==$('sd').value);
 function go(){const act=on.size||$('sg').value||$('sd').value;for(const [L,pre] of [[M,'a'],[S,'b']]){let n=0;L.forEach(e=>{let any=false;e.x.forEach((x,i)=>{const h=L===S?(!on.size||x.k.some(k=>on.has(k)))&&(!$('sg').value||x.s.includes($('sg').value))&&!($('st').checked&&x.g=='סגנון הדפוס'):hit(x);any=any||h;e.ds[i].classList.toggle('on',!!(act&&h&&L===M&&e.x.length>1))});e.el.hidden=!any;e.el.style.display=any?'':'none';n+=any});
-  for(let p=1;p<=150;p++){const c=L[pre+p];if(c)c.el.style.display=c.es.some(e=>!e.el.hidden&&!(L===S&&grouped&&e.g))?'':'none'}L.none.hidden=n>0;
-  if(L===M)$('cnt').textContent=n==M.length?n+tr(' שורות',' rows'):n+tr(' מתוך ',' of ')+M.length;else{let k=n,g=0;GR.forEach(a=>{const v=!a[0].el.hidden;a.g.style.display=a.q.style.display=v?'':'none';if(v){g++;k-=a.length-1}});H1.style.display=g?'':'none';H2.style.display=k>g?'':'none';
-   $('cnt2').textContent=grouped&&g?tr(`${n} מקומות ב-${k} שורות`,`${n} places in ${k} rows`):n+tr(' מקומות',' places')}}}
+  for(let p=1;p<=150;p++){const c=L[pre+p];if(c)c.el.style.display=c.es.some(e=>!e.el.hidden&&!(L===S&&grouped))?'':'none'}L.none.hidden=n>0;
+  if(L===M)$('cnt').textContent=n==M.length?n+tr(' שורות',' rows'):n+tr(' מתוך ',' of ')+M.length;else{GR.forEach(a=>{a.g.style.display=a.q.style.display=a[0].el.hidden?'none':''});let k=0;
+   SX.forEach(c=>{const v=c.es.filter(e=>!e.el.hidden),w=new Set(v.map(e=>e.w)).size;c.el.style.display=v.length?'':'none';k+=!!v.length;
+    c.b.innerHTML=`<b>${two(c.k,SE[c.k])}</b><span>${two(v.length==1?'מקום אחד':v.length+' מקומות, '+(w==1?'מילה אחת':w+' מילים'),v.length==1?'1 place':`${v.length} places, ${w} ${w==1?'word':'different words'}`)}</span>`});
+   $('cnt2').textContent=n+tr(' מקומות',' places')}}}
 const count=k=>M.filter(e=>e.x.some(x=>x.k.includes(k))).length;
 $('chips').innerHTML='<button data-k="">'+two('הכול','All')+'</button>'+K.map(k=>`<button data-k="${k}">${two(k,KE[k])} <small>${count(k)}</small></button>`).join('');
 const paint=()=>document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k?on.has(b.dataset.k):!on.size&&!$('sg').value));
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(!k){on.clear();$('sg').value='';$('sd').value=''}else{on.has(k)?on.delete(k):on.add(k);if($('sg').value&&!on.has('טעמים'))$('sg').value=''}paint();go()};
 const sg={};M.forEach(e=>new Set(e.x.flatMap(x=>x.s)).forEach(s=>sg[s]=(sg[s]||0)+1));S.forEach(e=>e.x.forEach(x=>x.s.forEach(s=>sg[s]=sg[s]||0)));
 const SG=Object.keys(sg).sort((a,b)=>sg[b]-sg[a]),PS=[...new Set(M.map(e=>e.p))];
-$('sg').onchange=()=>{if($('sg').value){on.clear();on.add('טעמים')}paint();go()};$('sd').onchange=$('st').onchange=go;
+$('sg').onchange=()=>{if($('sg').value){on.clear();on.add('טעמים');SX.forEach(c=>{if(c.k==$('sg').value)c.set(true)})}paint();go()};$('sd').onchange=$('st').onchange=go;
 $('ps').onchange=()=>{let p=+$('ps').value;if(!p)return;while(p<=150){const c=M['a'+p];if(c&&c.el.style.display!='none'){c.el.scrollIntoView({block:'start'});break}p++}$('ps').value=''};
 function opts(id,first,L){const v=$(id).value;$(id).innerHTML=`<option value="">${first}</option>`+L.map(([a,t])=>`<option value="${a}">${t}</option>`).join('');$(id).value=v}
 // one row on a computer: what does not fit is made smaller, a step at a time; on a phone the bar is as it was
