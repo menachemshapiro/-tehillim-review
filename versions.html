@@ -59,7 +59,7 @@ td.w{cursor:pointer} #vp{display:none;position:fixed;inset:0;background:rgba(0,0
 #vph button{min-width:44px;min-height:44px;font-size:16px;border:1px solid #999;border-radius:6px;background:#f6f6f6}
 #vpb h3{font-size:14px;margin:8px 0 2px} #vpb .sc{overflow:auto} #vpb img{width:100%;display:block;border:1px solid #ddd;box-sizing:border-box}
 #vpb img.big{width:250%;max-width:none} #vpb .msg{color:#a00;font-size:13px}
-</style></head><body>
+.vfx{white-space:nowrap} .vfx select{max-width:44vw;min-height:44px}</style></head><body>
 <h1>Tehillim: every version against our print</h1>
 <details class="about key"><summary>Key: the signs and how we name them &#9662;</summary><div class="note">
 <p><b>How we decide.</b> The printed page decides what is drawn: the other versions only help to read it. Where a version
@@ -114,7 +114,7 @@ program was unsure. Where only a sign's letter differs, the program may be the c
 from it (100).</p>
 </div></details>
 <div class="bar" id="bar"><div class="top"><button id="fxb">Filters &#9662;</button> <span id="cnt"></span> <input id="q" placeholder="verse, e.g. 119:" size="9"></div><div id="fx">Show: <span id="kb"></span> <select id="ok"><option value="">rows with: any kind</option></select> <select id="ps"><option value="">all psalms</option></select>
- <button id="only">only where our print differs from all</button> <button id="pne">only where our print and the new edition differ</button> <button id="nos">hide stylistic differences</button> <button id="vfh">hide what I verified &#10003; <span id="vfn"></span></button> <label class="mvl"><input type="checkbox" id="smv"> show rows where the only difference is the same sign on another letter <span id="mvn"></span></label><div id="mvnote" class="mvnote" hidden>Note: many of these are a sign read onto the wrong letter (of the new edition or of our print), not real errors. As on the differences list, the same sign on another letter is not counted as a difference.</div>
+ <button id="only">only where our print differs from all</button> <button id="pne">only where our print and the new edition differ</button> <span class="vfx">version: <select id="va" aria-label="version"><option value="">any</option></select> <select id="vb" aria-label="against"><option value="all">alone: differs from all the others</option></select></span> <button id="nos">hide stylistic differences</button> <button id="vfh">hide what I verified &#10003; <span id="vfn"></span></button> <label class="mvl"><input type="checkbox" id="smv"> show rows where the only difference is the same sign on another letter <span id="mvn"></span></label><div id="mvnote" class="mvnote" hidden>Note: many of these are a sign read onto the wrong letter (of the new edition or of our print), not real errors. As on the differences list, the same sign on another letter is not counted as a difference.</div>
  <button id="logb">only with a change-log item</button> <button id="mko">only rows I marked wrong</button> <button id="mkc">copy my marks</button> <button id="mkd">download my marks</button> <button id="dl">CSV</button> <button id="db">Debug</button></div></div>
 <pre id="dbg"></pre>
 <table><colgroup><col class="cv"><col class="cx"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cd"><col class="cl"><col class="cl"></colgroup><thead><tr><th>verse</th><th>read wrong?</th><th>Our print</th><th>Vilna 1913</th><th>New edition</th><th>OSL</th><th>Mechon Mamre</th><th>Aleppo (Wikisource)</th><th>tanach.us (Leningrad)</th><th>Sefaria (Leningrad)</th><th>what differs</th><th>on our lists</th><th>tanach .us log</th></tr></thead><tbody id="tb"></tbody></table>
@@ -183,7 +183,7 @@ function row(r){let h='<td class="v">'+r.v+'</td>';
  return '<tr'+(m.p||m.n?' class="mk"':'')+'>'+h.slice(0,vi)+xc+h.slice(vi)+'<td class="d">'+dd+'</td><td class="l" data-n="on our lists">'+ol+'</td><td class="l" data-n="tanach.us log">'+lc+'</td></tr>';}
 function go(){const q=document.getElementById('q').value.trim(), p=ps.value;
  shown=ROWS.filter(r=>(!p||r.v.split(':')[0]==p)&&(!q||r.v.startsWith(q))&&r.k.some(k=>!off.has(k))&&(!okS.value||r.k.includes(okS.value))
-   &&(!only||(r.g[0]>=0&&r.g.every((x,i)=>i<2||x!=r.g[0])))&&(!pne||(r.g[0]>=0&&r.g[2]>=0&&r.g[0]!=r.g[2]))&&(!nos||!r.s)&&(smv||!r.m)&&(!vfh||!r.f)&&(!logo||r.l.length)&&(!mko||(MK[rid(r)]&&(MK[rid(r)].p||MK[rid(r)].n))));
+   &&(!only||(r.g[0]>=0&&r.g.every((x,i)=>i<2||x!=r.g[0])))&&(!pne||(r.g[0]>=0&&r.g[2]>=0&&r.g[0]!=r.g[2]))&&vok(r)&&(!nos||!r.s)&&(smv||!r.m)&&(!vfh||!r.f)&&(!logo||r.l.length)&&(!mko||(MK[rid(r)]&&(MK[rid(r)].p||MK[rid(r)].n))));
  document.getElementById('tb').innerHTML='';drawn=0;lastPs='';more();
  document.getElementById('cnt').textContent=shown.length+' rows';L('filter: '+shown.length+' rows');}
 function more(){const tb=document.getElementById('tb');let h='';const end=Math.min(shown.length,drawn+300);
@@ -212,6 +212,12 @@ smvB.onchange=()=>{smv=smvB.checked;document.getElementById('mvnote').hidden=!sm
 document.getElementById('vfn').textContent='('+ROWS.filter(r=>r.f).length+')';
 document.getElementById('vfh').onclick=e=>{vfh=!vfh;e.target.closest('button').className=vfh?'on':'';go();};   // owner, Dec 10: rows already checked
 document.getElementById('nos').onclick=e=>{nos=!nos;e.target.className=nos?'on':'';go();};   // owner, Dec 10: the print's style (in/style_rules.tsv)
+// owner, Dec 21: filter by version: one version alone against all the others, or against one other version
+const vaS=document.getElementById('va'),vbS=document.getElementById('vb');HN.forEach((h,i)=>{for(const S of [vaS,vbS]){const o=document.createElement('option');o.value=i;o.textContent=(S==vbS?'differs from: ':'')+h;S.appendChild(o);}});
+vaS.onchange=vbS.onchange=()=>{L('version filter '+vaS.value+' / '+vbS.value);go();};
+function vok(r){const A=document.getElementById('va'),Bs=document.getElementById('vb');if(!A||A.value==='')return true;const a=+A.value,g=r.g,ga=g[a];if(ga<0)return false;
+ if(Bs.value==='all'){let n=0;for(let j=0;j<g.length;j++){if(j==a||g[j]<0)continue;if(g[j]==ga)return false;n++;}return n>0;}
+ const b=+Bs.value;return b!=a&&g[b]>=0&&g[b]!=ga;}
 document.getElementById('pne').onclick=e=>{pne=!pne;e.target.className=pne?'on':'';go();};
 document.getElementById('logb').onclick=e=>{logo=!logo;e.target.className=logo?'on':'';go();};
 document.getElementById('db').onclick=()=>{const d=document.getElementById('dbg');d.style.display=d.style.display=='block'?'none':'block';d.textContent=log.join('\n');};
