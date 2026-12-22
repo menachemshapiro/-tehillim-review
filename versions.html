@@ -14,7 +14,8 @@ body{font-family:system-ui,sans-serif;margin:6px;color:#222;overflow-x:hidden} h
 .bar button.on{background:#333;color:#fff} .bar select,.bar input{font-size:14px;padding:7px;min-height:40px}
 table{border-collapse:collapse;width:100%;table-layout:fixed} th,td{border:1px solid #bbb;padding:2px 4px;vertical-align:top;overflow-wrap:anywhere}
 th{background:#eee;font-size:clamp(9px,1vw,12px);position:sticky;top:var(--bh,58px);z-index:2}
-col.cv{width:4.5%} col.cw{width:12%} col.cd{width:10%} col.cl{width:4%} col.cx{width:5.5%}
+/* the version columns (cw) have no width of their own: they share what is left, however many there are */
+col.cv{width:4%} col.cx{width:5.2%} col.cd{width:5.5%} col.cl{width:4.2%} th{overflow-wrap:normal}
 details summary{cursor:pointer;list-style:none;min-height:24px} details summary::-webkit-details-marker{display:none}
 details[open] summary{font-weight:600} td.l{text-align:center} td.l details[open]{text-align:left}
 .ck{font-size:clamp(14px,1.6vw,20px);font-weight:700;display:inline-block;min-width:28px;min-height:28px} .ok{color:#0a8a0a} .bad{color:#c00} .nt{color:#777}
@@ -121,7 +122,7 @@ from it (100).</p>
  <button id="only">only where our print differs from all</button> <button id="pne">only where our print and the new edition differ</button> <span class="vfx">version: <select id="va" aria-label="version"><option value="">any</option></select> <select id="vb" aria-label="against"><option value="all">alone: differs from all the others</option></select></span> <button id="nos">hide stylistic differences</button> <button id="vfh">hide what I verified &#10003; <span id="vfn"></span></button> <label class="mvl"><input type="checkbox" id="smv"> show rows where the only difference is the same sign on another letter <span id="mvn"></span></label><div id="mvnote" class="mvnote" hidden>Note: many of these are a sign read onto the wrong letter (of the new edition or of our print), not real errors. As on the differences list, the same sign on another letter is not counted as a difference.</div>
  <button id="logb">only with a change-log item</button> <button id="mko">only rows I marked wrong</button> <button id="mkc">copy my marks</button> <button id="mkd">download my marks</button> <button id="dl">CSV</button> <button id="db">Debug</button></div></div>
 <pre id="dbg"></pre>
-<table><colgroup><col class="cv"><col class="cx"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cd"><col class="cl"><col class="cl"></colgroup><thead><tr><th>verse</th><th>read wrong?</th><th>Our print</th><th>Vilna 1913</th><th>New edition</th><th>OSL</th><th>Mechon Mamre</th><th>Aleppo (Wikisource)</th><th>tanach.us (Leningrad)</th><th>Sefaria (Leningrad)</th><th>what differs</th><th>on our lists</th><th>tanach .us log</th></tr></thead><tbody id="tb"></tbody></table>
+<table><colgroup><col class="cv"><col class="cx"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cd"><col class="cl"><col class="cl"></colgroup><thead><tr><th>verse</th><th>read wrong?</th><th>Our print</th><th>Vilna 1913</th><th>New edition</th><th>OSL</th><th>Mechon Mamre</th><th>Aleppo (Wikisource)</th><th>tanach.us (Leningrad)</th><th>Sefaria (Leningrad)</th><th>what differs</th><th>on our lists</th><th>tanach .us log</th></tr></thead><tbody id="tb"></tbody></table>
 <script>
 
 // owner, Dec 10: the differences in plain words (the data stays as compare.py writes it)
