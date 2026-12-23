@@ -102,8 +102,7 @@ follow the Leningrad manuscript.</li></ul>
 <tr><td>Sefaria</td><td>5,213</td></tr><tr><td>tanach.us</td><td>5,262</td></tr><tr><td>Aleppo</td><td>5,358</td></tr></table>
 <p><b>The colours.</b> In each row, versions that read the same share a colour. <b>White = the same as our print.</b></p>
 <p><b>The marks.</b> <span class="vf">&#10003;</span> in our print's cell: its reading there has been checked against the printed page
-(on one of our lists or answered by the owner); it says the print reads so, not that the print is right. The boxes under
-"read wrong?" are for marking a row where our reading of a version looks wrong; they are kept in this browser only.</p>
+(on one of our lists or answered by the owner); it says the print reads so, not that the print is right.</p>
 <p><b>Tap a word</b> to see the whole verse as a picture in four versions: our print, Vilna 1913, the new edition and OSL. The places where the four differ are marked, with a circle or an arrow, or not at all: choose at the top of the pop-up. The new edition and OSL ask for the password once a session.</p>
 <p><b>The Name</b> is written in each version its own way: with a holam on the ה in our print, Aleppo and the new edition; without
 it in Mechon Mamre, tanach.us and Sefaria. That is not counted as a difference. Only places where a version departs from its own
@@ -120,9 +119,9 @@ from it (100).</p>
 </div></details>
 <div class="bar" id="bar"><div class="top"><button id="fxb">Filters &#9662;</button> <span id="cnt"></span> <input id="q" placeholder="verse, e.g. 119:" size="9"></div><div id="fx">Show: <span id="kb"></span> <select id="ok"><option value="">rows with: any kind</option></select> <select id="ps"><option value="">all psalms</option></select>
  <button id="only">only where our print differs from all</button> <button id="pne">only where our print and the new edition differ</button> <span class="vfx">version: <select id="va" aria-label="version"><option value="">any</option></select> <select id="vb" aria-label="against"><option value="all">alone: differs from all the others</option></select></span> <button id="nos">hide stylistic differences</button> <button id="vfh">hide what I verified &#10003; <span id="vfn"></span></button> <label class="mvl"><input type="checkbox" id="smv"> show rows where the only difference is the same sign on another letter <span id="mvn"></span></label><div id="mvnote" class="mvnote" hidden>Note: many of these are a sign read onto the wrong letter (of the new edition or of our print), not real errors. As on the differences list, the same sign on another letter is not counted as a difference.</div>
- <button id="logb">only with a change-log item</button> <button id="mko">only rows I marked wrong</button> <button id="mkc">copy my marks</button> <button id="mkd">download my marks</button> <button id="dl">CSV</button> <button id="db">Debug</button></div></div>
+ <button id="logb">only with a change-log item</button> <button id="dl">CSV</button> <button id="db">Debug</button></div></div>
 <pre id="dbg"></pre>
-<table><colgroup><col class="cv"><col class="cx"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cd"><col class="cl"><col class="cl"></colgroup><thead><tr><th>verse</th><th>read wrong?</th><th>Our print</th><th>Vilna 1913</th><th>New edition</th><th>OSL</th><th>Mechon Mamre</th><th>Aleppo (Wikisource)</th><th>tanach.us (Leningrad)</th><th>Sefaria (Leningrad)</th><th>what differs</th><th>on our lists</th><th>tanach .us log</th></tr></thead><tbody id="tb"></tbody></table>
+<table><colgroup><col class="cv"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cw"><col class="cd"><col class="cl"><col class="cl"></colgroup><thead><tr><th>verse</th><th>Our print</th><th>Vilna 1913</th><th>New edition</th><th>OSL</th><th>Mechon Mamre</th><th>Aleppo (Wikisource)</th><th>tanach.us (Leningrad)</th><th>Sefaria (Leningrad)</th><th>what differs</th><th>on our lists</th><th>tanach .us log</th></tr></thead><tbody id="tb"></tbody></table>
 <script>
 
 // owner, Dec 10: the differences in plain words (the data stays as compare.py writes it)
@@ -166,6 +165,7 @@ const RI=new Map();{const n={};ROWS.forEach(r=>{n[r.v]=n[r.v]||0;RI.set(r,n[r.v]
 const log=[];function L(s){log.push(new Date().toISOString().slice(11,19)+' '+s);}
 L('device '+navigator.userAgent+' screen '+screen.width+'x'+screen.height+' window '+innerWidth+'x'+innerHeight+'; rows '+ROWS.length);
 const off=new Set(), esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const RW=+!!document.getElementById('mko');   // the "read wrong?" column: read_wrong_column.py on|off
 let only=false, pne=false, logo=false, mko=false, nos=false, smv=false, vfh=false, shown=[], drawn=0, lastPs='';
 const kb=document.getElementById('kb');
 // owner, Dec 10: the kind buttons hide a row only when all its kinds are off (each 'on another letter' row is also an accent or a
@@ -183,8 +183,8 @@ function row(r){let h='<td class="v">'+r.v+'</td>';
  let lc='';if(r.l.length){const aw=r.l.some(x=>x.includes('[AWAY our print]')),tw=r.l.some(x=>x.includes('[TOWARD our print]'));
   const mk=(tw?'<span class="ck ok">&#10004;</span>':'')+(aw?'<span class="ck bad">&#10004;</span>':'')+(!tw&&!aw?'<span class="ck nt">&#10004;</span>':'');
   lc='<details><summary>'+mk+'</summary>'+r.l.map(x=>esc(x).replace('[TOWARD our print]','<span class=tw>TOWARD</span>').replace('[AWAY our print]','<span class=aw>AWAY</span>')).join('<br>')+'</details>';}
- const id=rid(r), m=MK[id]||{};
- const xc='<td class="x"><label><input type="checkbox" data-id="'+esc(id)+'" data-k="p"'+(m.p?' checked':'')+'>our print</label><label><input type="checkbox" data-id="'+esc(id)+'" data-k="n"'+(m.n?' checked':'')+'>new ed.</label></td>';
+ const id=rid(r), m=RW&&MK[id]||{};
+ const xc=!RW?'':'<td class="x"><label><input type="checkbox" data-id="'+esc(id)+'" data-k="p"'+(m.p?' checked':'')+'>our print</label><label><input type="checkbox" data-id="'+esc(id)+'" data-k="n"'+(m.n?' checked':'')+'>new ed.</label></td>';
  const vi=h.indexOf('</td>')+5;   // owner: the boxes on the left, beside our print and the new edition
  return '<tr data-i="'+RI.get(r)+'"'+(m.p||m.n?' class="mk"':'')+'>'+h.slice(0,vi)+xc+h.slice(vi)+'<td class="d">'+dd+'</td><td class="l" data-n="on our lists">'+ol+'</td><td class="l" data-n="tanach.us log">'+lc+'</td></tr>';}
 function go(){const q=document.getElementById('q').value.trim(), p=ps.value;
@@ -193,7 +193,7 @@ function go(){const q=document.getElementById('q').value.trim(), p=ps.value;
  document.getElementById('tb').innerHTML='';drawn=0;lastPs='';more();
  document.getElementById('cnt').textContent=shown.length+' rows';L('filter: '+shown.length+' rows');}
 function more(){const tb=document.getElementById('tb');let h='';const end=Math.min(shown.length,drawn+300);
- for(;drawn<end;drawn++){const r=shown[drawn],p=r.v.split(':')[0];if(p!=lastPs){h+='<tr><td class="ps" colspan="'+(NC+5)+'">Psalm '+p+'</td></tr>';lastPs=p;}h+=row(r);}
+ for(;drawn<end;drawn++){const r=shown[drawn],p=r.v.split(':')[0];if(p!=lastPs){h+='<tr><td class="ps" colspan="'+(NC+4+RW)+'">Psalm '+p+'</td></tr>';lastPs=p;}h+=row(r);}
  tb.insertAdjacentHTML('beforeend',h);}
 addEventListener('scroll',()=>{if(innerHeight+scrollY>document.body.offsetHeight-1500&&drawn<shown.length)more();});
 document.getElementById('q').oninput=go; ps.onchange=go;
@@ -207,9 +207,9 @@ document.getElementById('tb').addEventListener('change',e=>{const t=e.target;if(
  if(!MK[id].p&&!MK[id].n)delete MK[id];saveMK();t.closest('tr').className=MK[id]?'mk':'';L('mark '+id+' '+t.dataset.k+'='+t.checked);});
 const mkText=()=>{const H='verse\tour print\tnew edition\tour print read wrong\tnew edition read wrong\twhen';
  return [H].concat(Object.entries(MK).filter(([k,m])=>m.p||m.n).sort().map(([k,m])=>{const [v,a,b]=k.split('|');return [v,a,b,m.p?'yes':'',m.n?'yes':'',m.t||''].join('\t');})).join('\n');};
-document.getElementById('mko').onclick=e=>{mko=!mko;e.target.className=mko?'on':'';go();};
-document.getElementById('mkc').onclick=()=>{const t=mkText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject('no clipboard')).then(()=>alert('Copied '+(t.split('\n').length-1)+' marked rows. Paste them in the chat.'),e=>{prompt('Copy this:',t);});};
-document.getElementById('mkd').onclick=()=>{const t='﻿'+mkText();
+(document.getElementById('mko')||{}).onclick=e=>{mko=!mko;e.target.className=mko?'on':'';go();};
+(document.getElementById('mkc')||{}).onclick=()=>{const t=mkText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject('no clipboard')).then(()=>alert('Copied '+(t.split('\n').length-1)+' marked rows. Paste them in the chat.'),e=>{prompt('Copy this:',t);});};
+(document.getElementById('mkd')||{}).onclick=()=>{const t='﻿'+mkText();
  if(DL){DL.save({filename:'versions_marks.tsv',data:t}).then(()=>L('marks saved'),e=>L('marks save: '+e));return;}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/tab-separated-values'}));a.download='versions_marks.tsv';a.click();};
 // owner, Dec 10: our print against the new edition alone, whatever the other versions have (column 1 = the new edition)
